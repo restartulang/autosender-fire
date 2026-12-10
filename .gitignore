@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# Build & Dist
+build/
+dist/
+*.spec
+
+# Database
+autosender_wapp.db
+
+# Logs
+logs/
+
+# Browser profiles/binaries
+browsers/
+camoufox_profile/
+chrome_session_cache/
+
+# IDE
+.vscode/
+.idea/
