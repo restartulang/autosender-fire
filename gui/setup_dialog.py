@@ -26,15 +26,15 @@ class SetupDialog(ctk.CTkToplevel):
         container.pack(fill="both", expand=True, padx=40, pady=40)
         
         # Header
-        lbl_title = ctk.CTkLabel(container, text="Konfigurasi Awal", font=ctk.CTkFont(family="Inter", size=24, weight="bold"), text_color="#1e293b")
+        lbl_title = ctk.CTkLabel(container, text="Konfigurasi Awal", font=ctk.CTkFont(family="Segoe UI", size=24, weight="bold"), text_color="#1e293b")
         lbl_title.pack(pady=(0, 10))
         
         lbl_info = ctk.CTkLabel(container, text="Masukkan username dan password BMKGSoft\nAnda untuk menghubungkan pengiriman data.", 
-                                font=ctk.CTkFont(family="Inter", size=13), text_color="#64748b", justify="center")
+                                font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#64748b", justify="center")
         lbl_info.pack(pady=(0, 30))
         
         # Username Field
-        lbl_user = ctk.CTkLabel(container, text="USERNAME BMKGSOFT", font=ctk.CTkFont(family="Inter", size=11, weight="bold"), text_color="#475569")
+        lbl_user = ctk.CTkLabel(container, text="USERNAME BMKGSOFT", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#475569")
         lbl_user.pack(anchor="w", pady=(0, 5))
         
         user_frame = ctk.CTkFrame(container, fg_color="#f8fafc", border_width=1, border_color="#cbd5e1", corner_radius=8, height=55)
@@ -42,11 +42,11 @@ class SetupDialog(ctk.CTkToplevel):
         user_frame.pack_propagate(False)
         
         ctk.CTkLabel(user_frame, text="👤", font=ctk.CTkFont(size=18), text_color="#94a3b8").pack(side="left", padx=(15, 10))
-        self.entry_user = ctk.CTkEntry(user_frame, placeholder_text="Masukkan Username BMKGSoft", fg_color="transparent", bg_color="transparent", border_width=0, corner_radius=0, text_color="#0f172a", font=ctk.CTkFont(family="Inter", size=14))
+        self.entry_user = ctk.CTkEntry(user_frame, placeholder_text="Masukkan Username BMKGSoft", fg_color="transparent", bg_color="transparent", border_width=0, corner_radius=0, text_color="#0f172a", font=ctk.CTkFont(family="Segoe UI", size=14))
         self.entry_user.pack(side="left", fill="both", expand=True, padx=(0, 15), pady=2)
         
         # Password Field
-        lbl_pass = ctk.CTkLabel(container, text="PASSWORD BMKGSOFT", font=ctk.CTkFont(family="Inter", size=11, weight="bold"), text_color="#475569")
+        lbl_pass = ctk.CTkLabel(container, text="PASSWORD BMKGSOFT", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#475569")
         lbl_pass.pack(anchor="w", pady=(0, 5))
         
         pass_frame = ctk.CTkFrame(container, fg_color="#f8fafc", border_width=1, border_color="#cbd5e1", corner_radius=8, height=55)
@@ -54,7 +54,7 @@ class SetupDialog(ctk.CTkToplevel):
         pass_frame.pack_propagate(False)
         
         ctk.CTkLabel(pass_frame, text="🔒", font=ctk.CTkFont(size=18), text_color="#94a3b8").pack(side="left", padx=(15, 10))
-        self.entry_pass = ctk.CTkEntry(pass_frame, placeholder_text="Masukkan Password BMKGSoft", show="*", fg_color="transparent", bg_color="transparent", border_width=0, corner_radius=0, text_color="#0f172a", font=ctk.CTkFont(family="Inter", size=14))
+        self.entry_pass = ctk.CTkEntry(pass_frame, placeholder_text="Masukkan Password BMKGSoft", show="*", fg_color="transparent", bg_color="transparent", border_width=0, corner_radius=0, text_color="#0f172a", font=ctk.CTkFont(family="Segoe UI", size=14))
         self.entry_pass.pack(side="left", fill="both", expand=True, padx=(0, 15), pady=2)
         
         try:
@@ -69,10 +69,10 @@ class SetupDialog(ctk.CTkToplevel):
         btn_frame = ctk.CTkFrame(container, fg_color="transparent")
         btn_frame.pack(fill="x")
         
-        btn_test = ctk.CTkButton(btn_frame, text="Test Koneksi", command=self._test_koneksi, fg_color="#f8fafc", hover_color="#e2e8f0", text_color="#475569", border_width=1, border_color="#cbd5e1", font=ctk.CTkFont(family="Inter", size=13, weight="bold"), height=40, corner_radius=8)
+        btn_test = ctk.CTkButton(btn_frame, text="Test Koneksi", command=self._test_koneksi, fg_color="#f8fafc", hover_color="#e2e8f0", text_color="#475569", border_width=1, border_color="#cbd5e1", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=40, corner_radius=8)
         btn_test.pack(side="left", fill="x", expand=True, padx=(0, 10))
         
-        btn_save = ctk.CTkButton(btn_frame, text="Simpan Credentials", command=self._simpan, fg_color="#10b981", hover_color="#059669", text_color="#ffffff", font=ctk.CTkFont(family="Inter", size=13, weight="bold"), height=40, corner_radius=8)
+        btn_save = ctk.CTkButton(btn_frame, text="Simpan Credentials", command=self._simpan, fg_color="#23558A", hover_color="#193F69", text_color="#ffffff", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=40, corner_radius=8)
         btn_save.pack(side="right", fill="x", expand=True, padx=(10, 0))
         
     def _test_koneksi(self):

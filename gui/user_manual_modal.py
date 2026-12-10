@@ -16,11 +16,11 @@ class UserManualModal(ctk.CTkToplevel):
         self.transient(master)
         
         # Top Header
-        header_frame = ctk.CTkFrame(self, fg_color="#004e9f", corner_radius=0, height=70)
+        header_frame = ctk.CTkFrame(self, fg_color="#23558A", corner_radius=0, height=70)
         header_frame.pack(fill="x")
         header_frame.pack_propagate(False)
         
-        ctk.CTkLabel(header_frame, text="Panduan Penggunaan", font=ctk.CTkFont(family="Inter", size=20, weight="bold"), text_color="#ffffff").pack(side="left", padx=24)
+        ctk.CTkLabel(header_frame, text="Panduan Penggunaan", font=ctk.CTkFont(family="Segoe UI", size=20, weight="bold"), text_color="#ffffff").pack(side="left", padx=24)
         
         # Scrollable Content
         self.scroll = ctk.CTkScrollableFrame(self, fg_color="transparent")
@@ -37,7 +37,7 @@ class UserManualModal(ctk.CTkToplevel):
             if icon_text:
                 ctk.CTkLabel(header, text=icon_text, font=ctk.CTkFont(size=18)).pack(side="left", padx=(0, 8))
             
-            ctk.CTkLabel(header, text=title, font=ctk.CTkFont(family="Inter", size=16, weight="bold"), text_color="#0b1c30").pack(side="left")
+            ctk.CTkLabel(header, text=title, font=ctk.CTkFont(family="Segoe UI", size=16, weight="bold"), text_color="#1D2C3B").pack(side="left")
             
             ctk.CTkFrame(card, height=1, fg_color="#f0f2f5").pack(fill="x")
             
@@ -45,8 +45,8 @@ class UserManualModal(ctk.CTkToplevel):
             body.pack(fill="x", padx=20, pady=16)
             return body
 
-        def add_text(parent, text, bold=False, color="#414753", top_pad=0, bottom_pad=4):
-            font = ctk.CTkFont(family="Inter", size=13, weight="bold" if bold else "normal")
+        def add_text(parent, text, bold=False, color="#435361", top_pad=0, bottom_pad=4):
+            font = ctk.CTkFont(family="Segoe UI", size=13, weight="bold" if bold else "normal")
             lbl = ctk.CTkLabel(parent, text=text, font=font, text_color=color, justify="left", wraplength=540)
             lbl.pack(anchor="w", pady=(top_pad, bottom_pad))
             
@@ -55,26 +55,26 @@ class UserManualModal(ctk.CTkToplevel):
             row.pack(fill="x", pady=6)
             
             # Load icon safely
-            icon_frame = ctk.CTkFrame(row, fg_color="#f8f9ff", width=40, height=40, corner_radius=8)
+            icon_frame = ctk.CTkFrame(row, fg_color="#F4F6F8", width=40, height=40, corner_radius=8)
             icon_frame.pack(side="left", padx=(0, 16))
             icon_frame.pack_propagate(False)
             
             try:
-                from utils.path_helper import get_resource_path
-                img = ctk.CTkImage(light_image=Image.open(get_resource_path(f"assets/icons/{icon_name}")), size=(20, 20))
+                from utils.path_helper import load_svg_icon
+                img = load_svg_icon(f"assets/icons/{icon_name}", size=(20, 20))
                 lbl_img = ctk.CTkLabel(icon_frame, text="", image=img)
                 lbl_img.place(relx=0.5, rely=0.5, anchor="center")
             except Exception:
-                lbl_img = ctk.CTkLabel(icon_frame, text="•", text_color="#004e9f", font=ctk.CTkFont(size=20))
+                lbl_img = ctk.CTkLabel(icon_frame, text="•", text_color="#23558A", font=ctk.CTkFont(size=20))
                 lbl_img.place(relx=0.5, rely=0.5, anchor="center")
                 
             text_frame = ctk.CTkFrame(row, fg_color="transparent")
             text_frame.pack(side="left", fill="x", expand=True)
             
-            ctk.CTkLabel(text_frame, text=title, font=ctk.CTkFont(family="Inter", size=14, weight="bold"), text_color="#0b1c30", anchor="w").pack(fill="x")
-            ctk.CTkLabel(text_frame, text=desc, font=ctk.CTkFont(family="Inter", size=13), text_color="#64748b", justify="left", wraplength=480, anchor="w").pack(fill="x")
+            ctk.CTkLabel(text_frame, text=title, font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold"), text_color="#1D2C3B", anchor="w").pack(fill="x")
+            ctk.CTkLabel(text_frame, text=desc, font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#64748b", justify="left", wraplength=480, anchor="w").pack(fill="x")
 
-        def add_symbol_row(parent, symbol, title, desc, sym_color="#004e9f", bg_color="#f8f9ff"):
+        def add_symbol_row(parent, symbol, title, desc, sym_color="#23558A", bg_color="#F4F6F8"):
             row = ctk.CTkFrame(parent, fg_color="transparent")
             row.pack(fill="x", pady=4)
             
@@ -88,8 +88,8 @@ class UserManualModal(ctk.CTkToplevel):
             text_frame = ctk.CTkFrame(row, fg_color="transparent")
             text_frame.pack(side="left", fill="x", expand=True)
             
-            ctk.CTkLabel(text_frame, text=title, font=ctk.CTkFont(family="Inter", size=13, weight="bold"), text_color="#0b1c30", anchor="w").pack(fill="x")
-            ctk.CTkLabel(text_frame, text=desc, font=ctk.CTkFont(family="Inter", size=13), text_color="#64748b", justify="left", wraplength=480, anchor="w").pack(fill="x")
+            ctk.CTkLabel(text_frame, text=title, font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), text_color="#1D2C3B", anchor="w").pack(fill="x")
+            ctk.CTkLabel(text_frame, text=desc, font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#64748b", justify="left", wraplength=480, anchor="w").pack(fill="x")
 
         # --- Content ---
         intro_card = create_card("Selamat Datang di Autosender", "👋")
@@ -103,16 +103,15 @@ class UserManualModal(ctk.CTkToplevel):
         add_text(c1, "• Status NTP (↻ NTP SYNCED):", bold=True, bottom_pad=0)
         add_text(c1, "Menandakan jam aplikasi akurat dengan server internet.", bottom_pad=12)
         
-        add_text(c1, "Ikon di Pojok Kanan Atas:", bold=True, color="#004e9f", bottom_pad=8)
-        add_icon_row(c1, "pengaturan.png", "Pengaturan Kredensial", "Jalan pintas untuk mengatur username dan password pengirim pesan.")
-        add_icon_row(c1, "support.png", "Bantuan", "Membuka halaman panduan penggunaan ini.")
+        add_text(c1, "Ikon di Pojok Kanan Atas:", bold=True, color="#23558A", bottom_pad=8)
+        add_icon_row(c1, "pengaturan.svg", "Pengaturan Kredensial", "Jalan pintas untuk mengatur username dan password pengirim pesan.")
+        add_icon_row(c1, "support.svg", "Bantuan", "Membuka halaman panduan penggunaan ini.")
         
         # Section 2
         c2 = create_card("Menu Samping (Sidebar)", "📑")
-        add_icon_row(c2, "antri.png", "Set up Credential", "Mengatur jalur, konfigurasi jaringan, atau kredensial pengiriman data.")
-        add_icon_row(c2, "monitoring.png", "User", "Melihat atau mengatur profil pengguna yang aktif saat ini.")
-        add_icon_row(c2, "pengaturan.png", "Settings", "Pengaturan lanjutan untuk sistem dan variabel aplikasi.")
-        add_icon_row(c2, "support.png", "Support", "Pusat bantuan teknis serta informasi mengenai versi aplikasi.")
+        add_icon_row(c2, "antri.svg", "Kredensial", "Mengatur username dan password BMKGSoft untuk pengiriman data.")
+        add_icon_row(c2, "pengaturan.svg", "Settings", "Pengaturan lanjutan untuk sistem dan variabel aplikasi.")
+        add_icon_row(c2, "support.svg", "Support", "Pusat bantuan teknis serta informasi mengenai versi aplikasi.")
         
         # Section 3
         c3 = create_card("Input Data & Pratinjau", "⌨️")
@@ -130,22 +129,22 @@ class UserManualModal(ctk.CTkToplevel):
 
         # Section 5
         c4 = create_card("Daftar Pengiriman", "📋")
-        add_text(c4, "Tab 'SEDANG ANTRE'", bold=True, color="#004e9f", bottom_pad=2)
+        add_text(c4, "Tab 'SEDANG ANTRE'", bold=True, color="#23558A", bottom_pad=2)
         add_text(c4, "Menampilkan daftar pesan yang sedang menunggu waktu untuk dikirim. Anda dapat memantau hitung mundur pengiriman pada kolom Waktu Kirim secara real-time.", bottom_pad=16)
         
-        add_text(c4, "Tab 'RIWAYAT PENGIRIMAN'", bold=True, color="#004e9f", bottom_pad=2)
-        add_text(c4, "Menyimpan seluruh rekaman transaksi pengiriman yang sudah selesai, baik yang berstatus Berhasil, Gagal, maupun Dibatalkan. Tersedia fitur kalender untuk menelusuri data di tanggal tertentu, dan sistem Halaman (Paginasi) untuk mempermudah navigasi data dalam jumlah besar secara cepat.", bottom_pad=0)
+        add_text(c4, "Tab 'RIWAYAT PENGIRIMAN'", bold=True, color="#23558A", bottom_pad=2)
+        add_text(c4, "Menyimpan seluruh rekaman transaksi pengiriman yang sudah selesai, baik yang berstatus Berhasil, Gagal, maupun Dibatalkan (ditampilkan 50 data per halaman). Tersedia fitur kalender untuk menelusuri data di tanggal tertentu, dan tombol navigasi halaman (◀ / ▶) untuk melihat data berikutnya.", bottom_pad=0)
         
         # Section 5
         c5 = create_card("Arti Status & Tombol Aksi", "💡")
-        add_text(c5, "Status Pengiriman", bold=True, color="#0b1c30", bottom_pad=8)
+        add_text(c5, "Status Pengiriman", bold=True, color="#1D2C3B", bottom_pad=8)
         add_symbol_row(c5, "↻", "ANTRE", "Pesan masih dalam antrean, menunggu gilirannya tiba.", sym_color="#1d4ed8", bg_color="#dbeafe")
         add_symbol_row(c5, "✓", "BERHASIL", "Pesan telah sukses diterima oleh server tujuan.", sym_color="#15803d", bg_color="#dcfce7")
         add_symbol_row(c5, "✕", "GAGAL / DIBATALKAN", "Pesan gagal terkirim karena masalah jaringan, atau sengaja dibatalkan.", sym_color="#b91c1c", bg_color="#fee2e2")
         
         ctk.CTkFrame(c5, height=1, fg_color="#f0f2f5").pack(fill="x", pady=16)
         
-        add_text(c5, "Tombol Aksi", bold=True, color="#0b1c30", bottom_pad=8)
+        add_text(c5, "Tombol Aksi", bold=True, color="#1D2C3B", bottom_pad=8)
         add_symbol_row(c5, "👁", "Detail (Mata)", "Melihat rincian lengkap teks sandi, jadwal, serta log error jika ada.", sym_color="#475569", bg_color="#f1f5f9")
         add_symbol_row(c5, "↻", "Ulangi (Refresh)", "Memasukkan kembali pesan yang gagal/dibatalkan ke dalam antrean.", sym_color="#475569", bg_color="#f1f5f9")
         add_symbol_row(c5, "✕", "Batalkan", "Menghapus pesan dari antrean pengiriman.", sym_color="#b91c1c", bg_color="#fee2e2")
@@ -153,8 +152,8 @@ class UserManualModal(ctk.CTkToplevel):
         # Footer / Close button
         footer_frame = ctk.CTkFrame(self, fg_color="transparent")
         footer_frame.pack(fill="x", padx=24, pady=(0, 24))
-        btn_close = ctk.CTkButton(footer_frame, text="Tutup Panduan", font=ctk.CTkFont(family="Inter", size=14, weight="bold"), 
-                                  fg_color="#004e9f", text_color="#ffffff", hover_color="#003d7a", height=44, corner_radius=8, command=self.destroy)
+        btn_close = ctk.CTkButton(footer_frame, text="Tutup Panduan", font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold"), 
+                                  fg_color="#23558A", text_color="#ffffff", hover_color="#193F69", height=44, corner_radius=8, command=self.destroy)
         btn_close.pack(anchor="center", fill="x")
 
         # Posisikan window di tengah dan tampilkan setelah semuanya selesai dirender

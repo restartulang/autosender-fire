@@ -1,68 +1,62 @@
 # Panduan Pengguna (User Guide) - Autosender WAPP
 
-**Autosender WAPP** adalah aplikasi otomasi pengiriman sandi cuaca (METAR, SPECI, SYNOP, TAFOR) yang dikembangkan untuk Stasiun Meteorologi Pattimura Ambon. Aplikasi ini menggunakan antarmuka grafis (GUI) modern dan terintegrasi dengan bot otomatis (Playwright) untuk mengirim data langsung ke CMSS/BMKGSoft.
+**Autosender WAPP** adalah aplikasi otomasi penjadwalan dan pengiriman sandi cuaca (**METAR**, **SPECI**, **SYNOP**, **TAFOR**, dan **WXREV**) untuk Stasiun Meteorologi Pattimura Ambon. Aplikasi ini menggunakan antarmuka grafis `customtkinter` yang terintegrasi dengan bot otomatis **Camoufox (berbasis Playwright)** untuk mengirim data ke CMSS/BMKGSoft.
 
 ---
 
-## 1. Persiapan dan Login Pertama (Setup)
+## 1. Persiapan dan Login Pertama (Kredensial)
 
-Saat pertama kali aplikasi dijalankan, Anda mungkin perlu mengatur kredensial (Username & Password) untuk BMKGSoft.
-1. Klik menu **Pengaturan/Setup** di aplikasi.
-2. Masukkan **Username** dan **Password** BMKGSoft Anda pada kotak yang disediakan. (Kotak input kini sudah disesuaikan agar lebih proporsional).
-3. Anda dapat menekan **Test Koneksi** untuk memverifikasi apakah akun tersebut bisa digunakan untuk *login* ke server.
-4. Klik **Simpan Credentials** untuk menyimpan secara aman ke dalam sistem lokal.
+Sebelum menjadwalkan sandi, atur terlebih dahulu akun BMKGSoft Anda:
+1. Buka menu **Kredensial** dari **Sidebar** (ikon menu `≡` di kiri atas) atau klik ikon pengaturan di pojok kanan atas.
+2. Masukkan **Username** dan **Password** BMKGSoft Anda.
+3. Klik **Test Koneksi** untuk memverifikasi login ke server. Jika verifikasi gagal, kredensial lama yang sudah tersimpan tidak akan tertimpa.
+4. Klik **Simpan Credentials** untuk menyimpan kredensial secara aman di **Windows Credential Manager** (`keyring`, tidak disimpan plaintext di folder proyek).
 
 > [!NOTE]
-> Bot otomatis tidak akan bisa mengirimkan sandi jika kredensial belum diatur dengan benar.
+> Jika server menampilkan halaman verifikasi manusia (Cloudflare) saat mode *headless* aktif (`HEADLESS_MODE = True` di `config.py`), bot akan berhenti dan melaporkan error agar tidak melakukan *bypass* otomatis. Ubah sementara `HEADLESS_MODE = False` di `config.py`, jalankan **Test Koneksi**, selesaikan verifikasi secara manual di jendela Camoufox hingga sesi tersimpan di `%LOCALAPPDATA%\AutosenderWAPP\camoufox_profile`, lalu kembalikan ke `True`.
 
 ---
 
 ## 2. Antarmuka Utama (Dashboard)
 
-Jendela utama aplikasi terdiri dari beberapa bagian responsif yang akan menyesuaikan dengan otomatis ketika Anda membukanya di monitor besar:
-- **Header:** Menampilkan status sinkronisasi waktu (NTP Status) di pojok kanan atas.
-- **Sidebar (Kiri):** Panel navigasi tersembunyi yang dapat dibuka dengan mengklik ikon *hamburger* di pojok kiri atas.
-- **Input Panel (Kiri Tengah):** Tempat di mana Anda akan menempelkan (paste) sandi mentah dari WAPP/aplikasi sumber, yang kemudian akan di-parsing oleh sistem.
-- **Queue Panel (Kanan Tengah):** Menampilkan daftar antrean pengiriman dan riwayat transmisi.
-- **Dashboard Cards (Atas Kanan):** Menampilkan statistik ringkas (Jumlah antrean, berhasil hari ini, dan gagal/batal).
+- **Header (Atas):** Menampilkan jam **WIT** & **UTC**, status sinkronisasi waktu (**NTP SYNCED / NTP ERROR**), tombol pintas **Kredensial**, dan tombol **Bantuan** (Panduan Penggunaan).
+- **Sidebar (Kiri):** Panel navigasi samping untuk membuka **Kredensial**, **Settings**, dan **Support**.
+- **Input Data (Kiri Tengah):** Kolom input sandi cuaca dengan pratinjau otomatis tipe sandi dan target waktu UTC.
+- **Dashboard Cards (Kanan Atas):** Statistik ringkas **Sedang Antre**, **Berhasil**, dan **Gagal** berdasarkan tanggal yang dipilih.
+- **Daftar Pengiriman (Kanan Tengah):** Tabel tab **SEDANG ANTRE** dan **RIWAYAT PENGIRIMAN**.
 
 ---
 
 ## 3. Cara Mengirim Sandi
 
-1. **Input Sandi**: Masukkan (Paste) sandi cuaca pada kotak teks di **Input Panel**. 
-2. Sistem akan otomatis mendeteksi tipe sandi (METAR, SYNOP, dll) beserta **Target Waktu UTC** berdasarkan isi sandi tersebut.
-3. Klik tombol **Jadwalkan Pengiriman** (Atau tombol serupa).
-4. Sandi akan masuk ke dalam **Daftar Antrean (Sedang Antre)** pada Panel Kanan.
-5. Hitung mundur (countdown) akan berjalan secara *real-time*. Pada saat waktu target UTC mendekat dan waktu NTP terkonfirmasi akurat, bot akan bekerja di latar belakang (tanpa membuka jendela peramban) untuk masuk dan mengirimkan sandi tersebut.
+1. Tempel (*paste*) teks sandi cuaca (lengkap dengan WMO header dan diakhiri tanda `=`) pada kotak teks di panel **Input Data**.
+2. Sistem otomatis mendeteksi **Tipe Sandi** (`METAR`, `SPECI`, `SYNOP`, `TAFOR`, atau `WXREV`), kode stasiun, dan **Target UTC**.
+3. Klik **Proses & Jadwalkan** untuk memasukkan sandi ke tab **SEDANG ANTRE**.
+4. Beberapa tipe sandi berbeda dengan `target_utc` yang sama (misalnya `METAR`, `SPECI`, `SYNOP`, dan `TAFOR` di jam yang sama) dapat dijadwalkan bersamaan dan akan dikirim **berurutan** oleh sistem.
+5. Ketika `target_utc` mendekat (`PRE_SEND_LEAD_SEC = 10` detik) dan status NTP aman (`SYNCED`), bot **Camoufox** berjalan otomatis di latar belakang (`HEADLESS_MODE = True`).
+
+> [!IMPORTANT]
+> **Mode Dry-Run:** Saat ini bot menempelkan dan memverifikasi kesesuaian teks sandi pada `textarea#textarea-sandi` tanpa menekan tombol **Send** akhir.
 
 ---
 
-## 4. Memantau Status & Riwayat (Queue Panel)
-
-Panel kanan terdiri dari 2 tab utama:
+## 4. Memantau Status & Riwayat
 
 ### A. Tab "SEDANG ANTRE"
-- Menampilkan semua sandi yang sedang menunggu waktu pengiriman.
-- Menampilkan hitung mundur (countdown) presisi tinggi hingga waktu eksekusi tiba.
-- Anda dapat membatalkan pengiriman dengan menekan tombol **( ✕ )** pada kolom AKSI sebelum waktu pengiriman tiba.
+- Menampilkan seluruh sandi yang berstatus `Antri` beserta hitung mundur (*countdown*) menuju waktu kirim.
+- Tekan tombol **( ✕ )** pada kolom **AKSI** untuk membatalkan pengiriman sebelum waktu eksekusi tiba.
 
 ### B. Tab "RIWAYAT PENGIRIMAN"
-- Menampilkan status keberhasilan seluruh pengiriman (Berhasil, Gagal, Dibatalkan).
-- **Filter Tanggal:** Anda bisa menggunakan fitur kalender untuk melihat riwayat pada hari tertentu (misal: "Hari Ini", "Kemarin", dll). 
-  > [!TIP]
-  > Filter tanggal ini telah dioptimalkan agar akurat mendeteksi rentang waktu UTC berdasarkan hari lokal yang Anda pilih.
-- Jika ada sandi yang **Gagal** terkirim, Anda bisa menekan tombol **( ↻ )** (Retry) di kolom aksi untuk mengulang kembali pengiriman sandi tersebut dari awal.
-- Tekan tombol **( 👁 )** (View) untuk melihat rincian error, log, atau teks mentah dari sandi.
+- Menampilkan sandi yang sudah selesai (`Berhasil`, `Gagal`, atau `Dibatalkan`) dengan **paginasi 50 data per halaman** (terbaru di atas). Gunakan tombol **`◀`** dan **`▶`** di bagian bawah untuk berpindah halaman.
+- **Filter Tanggal:** Pilih tanggal tertentu, **Hari Ini**, atau **Semua** untuk menelusuri riwayat transmisi.
+- Tombol **( 👁 )**: Melihat detail teks sandi, waktu kirim, dan pesan error.
+- Tombol **( ↻ )**: Mengulang pengiriman sandi yang berstatus `Gagal` atau `Dibatalkan`.
 
 ---
 
-## 5. Fitur Keamanan dan Optimalisasi Sistem
+## 5. Keamanan dan Manajemen Memori
 
-- **Akurasi Waktu (NTP Sync):** Aplikasi selalu mencocokkan waktu sistem dengan standar waktu dunia (NTP Server). Bot hanya akan mengeksekusi pengiriman bila waktu tervalidasi sinkron dan aman.
-- **Auto-Retry Cerdas:** Jika koneksi internet Anda tiba-tiba terputus sesaat, atau server mengalami *timeout*, sistem bot (Playwright) akan secara otomatis menunda sebentar dan mencoba melakukan pengiriman ulang di latar belakang.
-- **Pembersihan Memori:** Aplikasi telah dibekali sistem pelacak "Zombie Chrome" yang akan membersihkan sisa memori peramban *headless* setiap kali aplikasi dijalankan. 
-
----
-
-*Panduan ini berlaku untuk versi terbaru aplikasi Autosender WAPP V.2.1.*
+- **Akurasi Waktu (NTP Sync):** Pengiriman hanya dijalankan saat jam aplikasi tersinkron dengan server NTP (`ntp.bmkg.go.id` / `pool.ntp.org`).
+- **Auto-Retry Cerdas:** Jika terjadi *timeout* atau gangguan koneksi sementara, bot melakukan *retry* otomatis dengan jeda eksponensial (maksimal `CMSS_MAX_RETRIES = 3`).
+- **Pembersihan Clipboard & Memori:** Clipboard Windows otomatis dikosongkan setelah teks sandi ditempel dan diverifikasi, dan seluruh proses browser Camoufox ditutup otomatis begitu tiap pengiriman selesai sehingga pemakaian RAM kembali ke kondisi *idle* (~100 MB).
+- **Rotasi Log:** Log aktivitas dicatat di `logs/autosender.log` dengan rotasi ukuran otomatis (`LOG_MAX_BYTES = 5 MB`, maksimal 3 file cadangan).

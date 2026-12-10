@@ -17,6 +17,7 @@ python -m PyInstaller --noconfirm ^
   --collect-all customtkinter ^
   --collect-all camoufox ^
   --collect-all playwright ^
+  --collect-all resvg_py ^
   main.py
 
 echo [3/3] Proses kompilasi selesai!

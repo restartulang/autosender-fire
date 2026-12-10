@@ -18,23 +18,23 @@ class QueuePanel(ctk.CTkFrame):
         self.current_tab = "ANTRI"
 
         # ── Tabs ──────────────────────────────────────────────────
-        self.tab_container = ctk.CTkFrame(self, fg_color="#eff4ff", height=48, corner_radius=0)
+        self.tab_container = ctk.CTkFrame(self, fg_color="#F1F4F7", height=48, corner_radius=0)
         self.tab_container.pack(fill="x")
         self.tab_container.pack_propagate(False)
 
         # Tab buttons
-        self.btn_tab_antri = ctk.CTkButton(self.tab_container, text="SEDANG ANTRE", fg_color="#ffffff",
-                                           text_color="#004e9f", font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
-                                           hover_color="#f8f9ff", corner_radius=0, command=lambda: self._switch_tab("ANTRI"))
+        self.btn_tab_antri = ctk.CTkButton(self.tab_container, text="Antrean", fg_color="#ffffff",
+                                           text_color="#23558A", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+                                           hover_color="#F4F6F8", corner_radius=0, command=lambda: self._switch_tab("ANTRI"))
         self.btn_tab_antri.pack(side="left", fill="y", ipadx=10)
         
         # Manually add the bottom border line for active tab
-        self.indicator_antri = ctk.CTkFrame(self.btn_tab_antri, fg_color="#004e9f", height=2)
+        self.indicator_antri = ctk.CTkFrame(self.btn_tab_antri, fg_color="#23558A", height=2)
         self.indicator_antri.place(relx=0, rely=1.0, anchor="sw", relwidth=1)
 
-        self.btn_tab_riwayat = ctk.CTkButton(self.tab_container, text="RIWAYAT PENGIRIMAN", fg_color="transparent",
-                                             text_color="#727784", font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
-                                             hover_color="#e5eeff", corner_radius=0, command=lambda: self._switch_tab("RIWAYAT"))
+        self.btn_tab_riwayat = ctk.CTkButton(self.tab_container, text="Riwayat pengiriman", fg_color="transparent",
+                                             text_color="#596A79", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+                                             hover_color="#E5EDF5", corner_radius=0, command=lambda: self._switch_tab("RIWAYAT"))
         self.btn_tab_riwayat.pack(side="left", fill="y", ipadx=10)
         
         self.indicator_riwayat = ctk.CTkFrame(self.btn_tab_riwayat, fg_color="transparent", height=2)
@@ -56,20 +56,14 @@ class QueuePanel(ctk.CTkFrame):
         date_nav_frame.pack(side="left", padx=20, pady=12)
 
         # Tanggal badge
-        lbl_tanggal_frame = ctk.CTkFrame(date_nav_frame, fg_color="#ffffff", border_width=1, border_color="#e2e8f0", corner_radius=6, height=36)
-        lbl_tanggal_frame.pack(side="left", padx=(0, 10))
-        lbl_tanggal_frame.pack_propagate(False)
-        ctk.CTkLabel(lbl_tanggal_frame, text="📅", font=ctk.CTkFont(size=14)).pack(side="left", padx=(10, 4))
-        ctk.CTkLabel(lbl_tanggal_frame, text="Tanggal:", font=ctk.CTkFont(family="Inter", size=12), text_color="#414753").pack(side="left", padx=(0, 10))
-
         # Date selector group
         date_sel_group = ctk.CTkFrame(date_nav_frame, fg_color="#ffffff", border_width=1, border_color="#e2e8f0", corner_radius=6, height=36)
         date_sel_group.pack(side="left")
         
         self.btn_prev_day = ctk.CTkButton(date_sel_group, text="<", width=36, height=34,
-                                          fg_color="transparent", text_color="#414753",
-                                          hover_color="#f8f9ff", corner_radius=0,
-                                          font=ctk.CTkFont(family="Inter", size=12),
+                                          fg_color="transparent", text_color="#435361",
+                                          hover_color="#F4F6F8", corner_radius=0,
+                                          font=ctk.CTkFont(family="Segoe UI", size=12),
                                           command=self._prev_day)
         self.btn_prev_day.pack(side="left")
 
@@ -78,9 +72,9 @@ class QueuePanel(ctk.CTkFrame):
         self.selected_date = datetime.now().strftime('%Y-%m-%d')
         self.btn_date_display = ctk.CTkButton(
             date_sel_group, text=self._format_display_date(self.selected_date),
-            width=220, height=34, fg_color="transparent", text_color="#0b1c30",
-            hover_color="#f8f9ff", corner_radius=0,
-            font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
+            width=170, height=34, fg_color="transparent", text_color="#1D2C3B",
+            hover_color="#F4F6F8", corner_radius=0,
+            font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
             command=self._open_calendar
         )
         self.btn_date_display.pack(side="left")
@@ -88,9 +82,9 @@ class QueuePanel(ctk.CTkFrame):
         ctk.CTkFrame(date_sel_group, width=1, fg_color="#e2e8f0").pack(side="left", fill="y")
 
         self.btn_next_day = ctk.CTkButton(date_sel_group, text=">", width=36, height=34,
-                                          fg_color="transparent", text_color="#414753",
-                                          hover_color="#f8f9ff", corner_radius=0,
-                                          font=ctk.CTkFont(family="Inter", size=12),
+                                          fg_color="transparent", text_color="#435361",
+                                          hover_color="#F4F6F8", corner_radius=0,
+                                          font=ctk.CTkFont(family="Segoe UI", size=12),
                                           command=self._next_day)
         self.btn_next_day.pack(side="left")
 
@@ -100,18 +94,18 @@ class QueuePanel(ctk.CTkFrame):
 
         self.btn_clear_filter = ctk.CTkButton(
             right_btn_frame, text="Semua", width=70, height=36,
-            fg_color="#ffffff", text_color="#727784",
-            hover_color="#f8f9ff", corner_radius=6, border_width=1, border_color="#e2e8f0",
-            font=ctk.CTkFont(family="Inter", size=12),
+            fg_color="#ffffff", text_color="#596A79",
+            hover_color="#F4F6F8", corner_radius=6, border_width=1, border_color="#e2e8f0",
+            font=ctk.CTkFont(family="Segoe UI", size=12),
             command=self._clear_date_filter
         )
         self.btn_clear_filter.pack(side="left", padx=(0, 10))
 
         self.btn_today = ctk.CTkButton(
             right_btn_frame, text="Hari Ini", width=80, height=36,
-            fg_color="#004e9f", text_color="#ffffff",
-            hover_color="#003d7a", corner_radius=6,
-            font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
+            fg_color="#23558A", text_color="#ffffff",
+            hover_color="#193F69", corner_radius=6,
+            font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
             command=self._go_today
         )
         self.btn_today.pack(side="left")
@@ -121,7 +115,7 @@ class QueuePanel(ctk.CTkFrame):
         self.date_filter_active = False  # False = show all, True = filter by date
 
         # ── Headers ───────────────────────────────────────────────
-        self.header_frame = ctk.CTkFrame(self, fg_color="#f8f9ff", height=56, corner_radius=0)
+        self.header_frame = ctk.CTkFrame(self, fg_color="#F4F6F8", height=40, corner_radius=0)
         self.header_frame.pack(fill="x")
         self.header_frame.pack_propagate(False)
         ctk.CTkFrame(self.header_frame, fg_color="#e2e8f0", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
@@ -130,8 +124,8 @@ class QueuePanel(ctk.CTkFrame):
         for i, txt in enumerate(headers):
             anchor_val = "e" if i == 5 else "w"
             lbl = ctk.CTkLabel(self.header_frame, text=txt, 
-                               font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
-                               text_color="#727784", anchor=anchor_val, justify="left")
+                               font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+                               text_color="#596A79", anchor=anchor_val, justify="left")
             lbl.place(relx=COL_X[i], rely=0.5, anchor="w" if i < 5 else "e",
                       x=PAD_LEFT if i == 0 else 0,
                       relwidth=COL_W[i])
@@ -140,22 +134,22 @@ class QueuePanel(ctk.CTkFrame):
                 lbl.place_configure(relx=1.0, anchor="e", x=-20, relwidth=COL_W[i])
 
         # ── Footer ────────────────────────────────────────────────
-        footer_frame = ctk.CTkFrame(self, fg_color="#f8f9ff", height=48, corner_radius=0)
+        footer_frame = ctk.CTkFrame(self, fg_color="#F4F6F8", height=48, corner_radius=0)
         footer_frame.pack(fill="x", side="bottom")
         footer_frame.pack_propagate(False)
         ctk.CTkFrame(footer_frame, fg_color="#e2e8f0", height=1).place(relx=0, rely=0, anchor="nw", relwidth=1)
 
-        self.lbl_footer = ctk.CTkLabel(footer_frame, text="Menampilkan 0 data transmisi", font=ctk.CTkFont(family="Inter", size=12), text_color="#727784", bg_color="transparent")
+        self.lbl_footer = ctk.CTkLabel(footer_frame, text="Menampilkan 0 data transmisi", font=ctk.CTkFont(family="Segoe UI", size=12), text_color="#596A79", bg_color="transparent")
         self.lbl_footer.place(relx=0, rely=0.5, anchor="w", x=16)
         
         self.pagination_frame = ctk.CTkFrame(footer_frame, fg_color="transparent")
-        self.btn_prev_page = ctk.CTkButton(self.pagination_frame, text="◀", width=30, height=30, fg_color="transparent", text_color="#004e9f", hover_color="#e5eeff", command=self._prev_page)
+        self.btn_prev_page = ctk.CTkButton(self.pagination_frame, text="◀", width=30, height=30, fg_color="transparent", text_color="#23558A", hover_color="#E5EDF5", command=self._prev_page)
         self.btn_prev_page.pack(side="left", padx=(0, 5))
         
-        self.lbl_page = ctk.CTkLabel(self.pagination_frame, text="Halaman 1 / 1", font=ctk.CTkFont(family="Inter", size=12, weight="bold"), text_color="#0b1c30")
+        self.lbl_page = ctk.CTkLabel(self.pagination_frame, text="Halaman 1 / 1", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"), text_color="#1D2C3B")
         self.lbl_page.pack(side="left", padx=10)
         
-        self.btn_next_page = ctk.CTkButton(self.pagination_frame, text="▶", width=30, height=30, fg_color="transparent", text_color="#004e9f", hover_color="#e5eeff", command=self._next_page)
+        self.btn_next_page = ctk.CTkButton(self.pagination_frame, text="▶", width=30, height=30, fg_color="transparent", text_color="#23558A", hover_color="#E5EDF5", command=self._next_page)
         self.btn_next_page.pack(side="left", padx=(5, 0))
 
         # ── Scrollable Body ───────────────────────────────────────
@@ -173,19 +167,19 @@ class QueuePanel(ctk.CTkFrame):
         self.current_tab = tab_name
         self.current_page = 1
         if tab_name == "ANTRI":
-            self.btn_tab_antri.configure(fg_color="#ffffff", text_color="#004e9f")
-            self.indicator_antri.configure(fg_color="#004e9f")
-            self.btn_tab_riwayat.configure(fg_color="transparent", text_color="#727784")
+            self.btn_tab_antri.configure(fg_color="#ffffff", text_color="#23558A")
+            self.indicator_antri.configure(fg_color="#23558A")
+            self.btn_tab_riwayat.configure(fg_color="transparent", text_color="#596A79")
             self.indicator_riwayat.configure(fg_color="transparent")
             self.filter_bar.pack_forget()
             self.refresh_antri()
             if hasattr(self, 'on_date_change'):
                 self.on_date_change(None)
         else:
-            self.btn_tab_antri.configure(fg_color="transparent", text_color="#727784")
+            self.btn_tab_antri.configure(fg_color="transparent", text_color="#596A79")
             self.indicator_antri.configure(fg_color="transparent")
-            self.btn_tab_riwayat.configure(fg_color="#ffffff", text_color="#004e9f")
-            self.indicator_riwayat.configure(fg_color="#004e9f")
+            self.btn_tab_riwayat.configure(fg_color="#ffffff", text_color="#23558A")
+            self.indicator_riwayat.configure(fg_color="#23558A")
             # Show filter bar before the header
             self.filter_bar.pack(fill="x", before=self.header_frame)
             self.refresh_riwayat()
@@ -198,35 +192,35 @@ class QueuePanel(ctk.CTkFrame):
 
         ctk.CTkFrame(row_content, fg_color="#f0f2f5", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
 
-        lbl_id = ctk.CTkLabel(row_content, text="", text_color="#004e9f",
-                     font=ctk.CTkFont(family="Inter", size=13, weight="bold"), anchor="w")
+        lbl_id = ctk.CTkLabel(row_content, text="", text_color="#23558A",
+                     font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), anchor="w")
         lbl_id.place(relx=COL_X[0], rely=0.5, anchor="w", x=PAD_LEFT, relwidth=COL_W[0])
 
-        lbl_tipe = ctk.CTkLabel(row_content, text="", fg_color="#e5eeff", corner_radius=4,
-                     text_color="#004e9f", font=ctk.CTkFont(family="Inter", size=11, weight="bold"))
+        lbl_tipe = ctk.CTkLabel(row_content, text="", fg_color="#E5EDF5", corner_radius=4,
+                     text_color="#23558A", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"))
         lbl_tipe.place(relx=COL_X[1], rely=0.5, anchor="w", relwidth=0.08)
 
-        lbl_target = ctk.CTkLabel(row_content, text="", text_color="#0b1c30",
-                     font=ctk.CTkFont(family="Inter", size=13), anchor="w")
+        lbl_target = ctk.CTkLabel(row_content, text="", text_color="#1D2C3B",
+                     font=ctk.CTkFont(family="Segoe UI", size=13), anchor="w")
         lbl_target.place(relx=COL_X[2], rely=0.5, anchor="w", relwidth=COL_W[2])
 
-        lbl_wk = ctk.CTkLabel(row_content, text="", text_color="#727784",
-                                         font=ctk.CTkFont(family="Inter", size=13), anchor="w")
+        lbl_wk = ctk.CTkLabel(row_content, text="", text_color="#596A79",
+                                         font=ctk.CTkFont(family="Segoe UI", size=13), anchor="w")
         lbl_wk.place(relx=COL_X[3], rely=0.5, anchor="w", relwidth=COL_W[3])
 
         lbl_status = ctk.CTkLabel(row_content, text="", fg_color="#dcfce7", corner_radius=8,
-                     text_color="#15803d", anchor="center", font=ctk.CTkFont(family="Inter", size=11, weight="bold"))
+                     text_color="#15803d", anchor="center", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"))
         lbl_status.place(relx=COL_X[4], rely=0.5, anchor="w", relwidth=0.12, relheight=0.45)
 
         action_frame = ctk.CTkFrame(row_content, fg_color="transparent")
         action_frame.place(relx=COL_X[5], rely=0.5, anchor="w", relwidth=COL_W[5], relheight=0.7)
 
         btn_cancel = ctk.CTkButton(action_frame, text="✕", width=28, height=28,
-                                    fg_color="transparent", text_color="#727784", hover_color="#ffdad6")
+                                    fg_color="transparent", text_color="#596A79", hover_color="#F7E4E1")
         btn_view = ctk.CTkButton(action_frame, text="👁", width=28, height=28,
-                                 fg_color="transparent", text_color="#727784", hover_color="#e5eeff")
+                                 fg_color="transparent", text_color="#596A79", hover_color="#E5EDF5")
         btn_retry = ctk.CTkButton(action_frame, text="↻", width=28, height=28, fg_color="transparent",
-                      text_color="#727784", hover_color="#e5eeff")
+                      text_color="#596A79", hover_color="#E5EDF5")
 
         return {
             'frame': row_content,
@@ -257,11 +251,11 @@ class QueuePanel(ctk.CTkFrame):
         tpl['lbl_target'].configure(text=fmt_utc)
 
         if is_antri:
-            tpl['lbl_wk'].configure(text="—", text_color="#727784")
+            tpl['lbl_wk'].configure(text="—", text_color="#596A79")
         else:
             wk = item.get('waktu_kirim_utc')
             txt_kirim = datetime.strptime(wk, '%Y-%m-%dT%H:%M:%SZ').strftime('%H:%M:%S') if wk else "—"
-            tpl['lbl_wk'].configure(text=txt_kirim, text_color="#0b1c30" if wk else "#727784")
+            tpl['lbl_wk'].configure(text=txt_kirim, text_color="#1D2C3B" if wk else "#596A79")
 
         status = "ANTRE" if is_antri else str(item.get('status', 'ANTRE')).upper()
         if status == "BERHASIL":
@@ -355,29 +349,29 @@ class QueuePanel(ctk.CTkFrame):
         # Style for "Semua"
         if is_all:
             self.btn_clear_filter.configure(
-                fg_color="#004e9f", text_color="#ffffff",
-                hover_color="#003d7a", border_width=0,
-                font=ctk.CTkFont(family="Inter", size=12, weight="bold")
+                fg_color="#23558A", text_color="#ffffff",
+                hover_color="#193F69", border_width=0,
+                font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold")
             )
         else:
             self.btn_clear_filter.configure(
-                fg_color="#ffffff", text_color="#727784",
-                hover_color="#f8f9ff", border_width=1, border_color="#e2e8f0",
-                font=ctk.CTkFont(family="Inter", size=12, weight="normal")
+                fg_color="#ffffff", text_color="#596A79",
+                hover_color="#F4F6F8", border_width=1, border_color="#e2e8f0",
+                font=ctk.CTkFont(family="Segoe UI", size=12, weight="normal")
             )
 
         # Style for "Hari Ini"
         if is_today:
             self.btn_today.configure(
-                fg_color="#004e9f", text_color="#ffffff",
-                hover_color="#003d7a", border_width=0,
-                font=ctk.CTkFont(family="Inter", size=12, weight="bold")
+                fg_color="#23558A", text_color="#ffffff",
+                hover_color="#193F69", border_width=0,
+                font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold")
             )
         else:
             self.btn_today.configure(
-                fg_color="#ffffff", text_color="#727784",
-                hover_color="#f8f9ff", border_width=1, border_color="#e2e8f0",
-                font=ctk.CTkFont(family="Inter", size=12, weight="normal")
+                fg_color="#ffffff", text_color="#596A79",
+                hover_color="#F4F6F8", border_width=1, border_color="#e2e8f0",
+                font=ctk.CTkFont(family="Segoe UI", size=12, weight="normal")
             )
 
     def _update_countdown_loop(self):
@@ -392,9 +386,9 @@ class QueuePanel(ctk.CTkFrame):
                         hours, rem = divmod(int(diff), 3600)
                         mins, secs = divmod(rem, 60)
                         if hours > 0:
-                            lbl.configure(text=f"⏳ {hours:02d}:{mins:02d}:{secs:02d}", text_color="#727784")
+                            lbl.configure(text=f"⏳ {hours:02d}:{mins:02d}:{secs:02d}", text_color="#596A79")
                         else:
-                            lbl.configure(text=f"⏳ {mins:02d}:{secs:02d}", text_color="#727784")
+                            lbl.configure(text=f"⏳ {mins:02d}:{secs:02d}", text_color="#596A79")
                     else:
                         lbl.configure(text="Memproses...", text_color="#006a61")
             except Exception:
@@ -446,21 +440,21 @@ class QueuePanel(ctk.CTkFrame):
         main_frame.pack(fill="both", expand=True, padx=20, pady=20)
         
         # Header
-        header = ctk.CTkLabel(main_frame, text=f"Detail Sandi #{item['id']}", font=ctk.CTkFont(family="Inter", size=16, weight="bold"), text_color="#0b1c30")
+        header = ctk.CTkLabel(main_frame, text=f"Detail Sandi #{item['id']}", font=ctk.CTkFont(family="Segoe UI", size=16, weight="bold"), text_color="#1D2C3B")
         header.pack(anchor="w", pady=(0, 10))
 
         # Helper for key-value rows
-        def add_row(parent, label_text, value_text, value_color="#0b1c30"):
+        def add_row(parent, label_text, value_text, value_color="#1D2C3B"):
             row = ctk.CTkFrame(parent, fg_color="transparent")
             row.pack(fill="x", pady=4)
             label_clean = label_text.rstrip(':')
-            ctk.CTkLabel(row, text=label_clean, width=100, anchor="w", text_color="#727784", font=ctk.CTkFont(family="Inter", size=12)).pack(side="left")
-            ctk.CTkLabel(row, text=":", width=20, anchor="center", text_color="#727784", font=ctk.CTkFont(family="Inter", size=12, weight="bold")).pack(side="left")
-            ctk.CTkLabel(row, text=value_text, anchor="w", text_color=value_color, font=ctk.CTkFont(family="Inter", size=12, weight="bold")).pack(side="left", fill="x", expand=True, padx=(10, 0))
+            ctk.CTkLabel(row, text=label_clean, width=100, anchor="w", text_color="#596A79", font=ctk.CTkFont(family="Segoe UI", size=12)).pack(side="left")
+            ctk.CTkLabel(row, text=":", width=20, anchor="center", text_color="#596A79", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold")).pack(side="left")
+            ctk.CTkLabel(row, text=value_text, anchor="w", text_color=value_color, font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold")).pack(side="left", fill="x", expand=True, padx=(10, 0))
 
         add_row(main_frame, "Tipe Sandi:", item.get('tipe_sandi', '-'))
         add_row(main_frame, "Status:", item.get('status', '-').capitalize(), 
-                value_color="#15803d" if item.get('status') == 'Berhasil' else ("#b91c1c" if item.get('status') in ['Gagal', 'Dibatalkan'] else "#004e9f"))
+                value_color="#15803d" if item.get('status') == 'Berhasil' else ("#b91c1c" if item.get('status') in ['Gagal', 'Dibatalkan'] else "#23558A"))
         
         target_utc = item.get('target_utc', '-')
         if target_utc and target_utc != '-':
@@ -477,15 +471,15 @@ class QueuePanel(ctk.CTkFrame):
             add_row(main_frame, "Pesan Error:", error_msg, value_color="#b91c1c")
 
         # Isi Sandi
-        ctk.CTkLabel(main_frame, text="Isi Sandi:", anchor="w", text_color="#727784", font=ctk.CTkFont(family="Inter", size=12)).pack(anchor="w", pady=(15, 4))
+        ctk.CTkLabel(main_frame, text="Isi Sandi:", anchor="w", text_color="#596A79", font=ctk.CTkFont(family="Segoe UI", size=12)).pack(anchor="w", pady=(15, 4))
         
-        textbox = ctk.CTkTextbox(main_frame, height=120, fg_color="#f8f9ff", border_width=1, border_color="#c1c6d5", text_color="#0b1c30", font=ctk.CTkFont(family="JetBrains Mono", size=12))
+        textbox = ctk.CTkTextbox(main_frame, height=120, fg_color="#F4F6F8", border_width=1, border_color="#8998A5", text_color="#1D2C3B", font=ctk.CTkFont(family="Consolas", size=12))
         textbox.pack(fill="x", pady=(0, 15))
         textbox.insert("1.0", item.get('isi_sandi', '-'))
         textbox.configure(state="disabled")
 
         # Close Button
-        btn_close = ctk.CTkButton(main_frame, text="Tutup", width=100, height=36, fg_color="#e5eeff", text_color="#004e9f", hover_color="#dce9ff", command=detail_win.destroy)
+        btn_close = ctk.CTkButton(main_frame, text="Tutup", width=100, height=36, fg_color="#E5EDF5", text_color="#23558A", hover_color="#dce9ff", command=detail_win.destroy)
         btn_close.pack(anchor="e")
 
     # ── Date Filter Methods ──────────────────────────────────────
@@ -577,21 +571,21 @@ class QueuePanel(ctk.CTkFrame):
         self._cal_selected = self.selected_date
 
         # Header with month/year navigation
-        cal_header = tk.Frame(cal_win, bg="#004e9f", height=40)
+        cal_header = tk.Frame(cal_win, bg="#23558A", height=40)
         cal_header.pack(fill="x")
         cal_header.pack_propagate(False)
 
-        self._cal_lbl = tk.Label(cal_header, text="", font=("Inter", 12, "bold"),
-                                 fg="#ffffff", bg="#004e9f")
+        self._cal_lbl = tk.Label(cal_header, text="", font=("Segoe UI", 12, "bold"),
+                                 fg="#ffffff", bg="#23558A")
         self._cal_lbl.pack(side="left", padx=12)
 
-        btn_next = tk.Button(cal_header, text="▶", font=("Inter", 10), fg="#ffffff", bg="#004e9f",
-                             activebackground="#003d7a", activeforeground="#ffffff",
+        btn_next = tk.Button(cal_header, text="▶", font=("Segoe UI", 10), fg="#ffffff", bg="#23558A",
+                             activebackground="#193F69", activeforeground="#ffffff",
                              bd=0, cursor="hand2", padx=6, pady=2,
                              command=lambda: self._cal_nav(cal_win, 1))
         btn_next.pack(side="right", padx=4)
-        btn_prev = tk.Button(cal_header, text="◀", font=("Inter", 10), fg="#ffffff", bg="#004e9f",
-                             activebackground="#003d7a", activeforeground="#ffffff",
+        btn_prev = tk.Button(cal_header, text="◀", font=("Segoe UI", 10), fg="#ffffff", bg="#23558A",
+                             activebackground="#193F69", activeforeground="#ffffff",
                              bd=0, cursor="hand2", padx=6, pady=2,
                              command=lambda: self._cal_nav(cal_win, -1))
         btn_prev.pack(side="right", padx=4)
@@ -632,8 +626,8 @@ class QueuePanel(ctk.CTkFrame):
 
         day_headers = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
         for col, dh in enumerate(day_headers):
-            lbl = tk.Label(self._cal_body, text=dh, font=("Inter", 9, "bold"),
-                           fg="#727784", bg="#FFFFFF", width=3)
+            lbl = tk.Label(self._cal_body, text=dh, font=("Segoe UI", 9, "bold"),
+                           fg="#596A79", bg="#FFFFFF", width=3)
             lbl.grid(row=0, column=col, padx=1, pady=(0, 4))
 
         cal = calendar.monthcalendar(self._cal_year, self._cal_month)
@@ -649,21 +643,21 @@ class QueuePanel(ctk.CTkFrame):
                 date_str = f"{self._cal_year}-{self._cal_month:02d}-{day:02d}"
 
                 if date_str == self._cal_selected:
-                    bg_color = "#004e9f"
+                    bg_color = "#23558A"
                     txt_color = "#ffffff"
                 elif date_str == today_str:
-                    bg_color = "#e5eeff"
-                    txt_color = "#004e9f"
+                    bg_color = "#E5EDF5"
+                    txt_color = "#23558A"
                 else:
                     bg_color = "#FFFFFF"
-                    txt_color = "#0b1c30"
+                    txt_color = "#1D2C3B"
 
                 is_future = date_str > today_str
 
                 btn = tk.Button(
                     self._cal_body, text=str(day), width=3, height=1,
-                    font=("Inter", 10),
-                    fg="#c1c6d5" if is_future else txt_color,
+                    font=("Segoe UI", 10),
+                    fg="#8998A5" if is_future else txt_color,
                     bg=bg_color,
                     activebackground="#dce9ff" if not is_future else bg_color,
                     activeforeground=txt_color,

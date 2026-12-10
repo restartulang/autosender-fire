@@ -25,7 +25,7 @@ class HeaderBar(ctk.CTkFrame):
         if self.toggle_sidebar_cmd:
             btn_menu = ctk.CTkButton(
                 left_frame, text="≡", width=36, height=36,
-                fg_color="transparent", text_color="#004e9f",
+                fg_color="transparent", text_color="#23558A",
                 hover_color="#e2e8f0",
                 font=ctk.CTkFont(size=28),
                 command=self.toggle_sidebar_cmd,
@@ -33,22 +33,20 @@ class HeaderBar(ctk.CTkFrame):
             )
             btn_menu.pack(side="left", padx=(0, 12))
         
+        identity = ctk.CTkFrame(left_frame, fg_color="transparent")
+        identity.pack(side="left")
         title_label = ctk.CTkLabel(
-            left_frame, text="Autosender",
-            font=ctk.CTkFont(family="Inter", size=24, weight="bold"),
-            text_color="#004e9f"
+            identity, text="Autosender",
+            font=ctk.CTkFont(family="Segoe UI", size=24, weight="bold"),
+            text_color="#23558A"
         )
-        title_label.pack(side="left")
-        
-        separator_left = ctk.CTkFrame(left_frame, width=2, height=28, fg_color="#cbd5e1")
-        separator_left.pack(side="left", padx=16)
-        
+        title_label.pack(anchor="w")
         station_label = ctk.CTkLabel(
-            left_frame, text=config.STATION_NAME,
-            font=ctk.CTkFont(family="Inter", size=16),
-            text_color="#414753"
+            identity, text=config.STATION_NAME,
+            font=ctk.CTkFont(family="Segoe UI", size=13),
+            text_color="#435361"
         )
-        station_label.pack(side="left")
+        station_label.pack(anchor="w")
         
         # ── Right Side ────────────────────────────────────────────
         right_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -60,33 +58,33 @@ class HeaderBar(ctk.CTkFrame):
         
         # NTP Status
         self.ntp_frame = ctk.CTkFrame(info_container, fg_color="transparent")
-        self.ntp_frame.pack(anchor="e", pady=(0, 4))
+        self.ntp_frame.grid(row=0, column=0, sticky="e", padx=(0, 18))
         self.ntp_icon = ctk.CTkLabel(self.ntp_frame, text="↻", font=ctk.CTkFont(size=14, weight="bold"), text_color="#006a61")
         self.ntp_icon.pack(side="left", padx=(0, 4))
-        self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP SYNCED", font=ctk.CTkFont(family="Inter", size=10, weight="bold"), text_color="#414753")
+        self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP menunggu", font=ctk.CTkFont(family="Segoe UI", size=10, weight="bold"), text_color="#435361")
         self.ntp_lbl.pack(side="left")
         
         # Clocks Row
         clocks_row = ctk.CTkFrame(info_container, fg_color="transparent")
-        clocks_row.pack(anchor="e")
+        clocks_row.grid(row=0, column=1, rowspan=2)
         
         # WIT Clock
         wit_col = ctk.CTkFrame(clocks_row, fg_color="transparent")
         wit_col.pack(side="left", padx=(0, 16))
-        ctk.CTkLabel(wit_col, text="WIT", font=ctk.CTkFont(family="Inter", size=12, weight="bold"), text_color="#414753").pack(anchor="e")
-        self.wit_clock = ctk.CTkLabel(wit_col, text="--:--:--", font=ctk.CTkFont(family="Inter", size=18, weight="bold"), text_color="#0b1c30")
+        ctk.CTkLabel(wit_col, text="WIT", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"), text_color="#435361").pack(anchor="e")
+        self.wit_clock = ctk.CTkLabel(wit_col, text="--:--:--", font=ctk.CTkFont(family="Segoe UI", size=18, weight="bold"), text_color="#1D2C3B")
         self.wit_clock.pack(anchor="e")
         
         # UTC Clock
         utc_col = ctk.CTkFrame(clocks_row, fg_color="transparent")
         utc_col.pack(side="left")
-        ctk.CTkLabel(utc_col, text="UTC", font=ctk.CTkFont(family="Inter", size=12, weight="bold"), text_color="#414753").pack(anchor="e")
-        self.utc_clock = ctk.CTkLabel(utc_col, text="--:--:--", font=ctk.CTkFont(family="Inter", size=18, weight="bold"), text_color="#0b1c30")
+        ctk.CTkLabel(utc_col, text="UTC", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"), text_color="#435361").pack(anchor="e")
+        self.utc_clock = ctk.CTkLabel(utc_col, text="--:--:--", font=ctk.CTkFont(family="Segoe UI", size=18, weight="bold"), text_color="#1D2C3B")
         self.utc_clock.pack(anchor="e")
         
         # Date Label
-        self.date_lbl = ctk.CTkLabel(info_container, text="", font=ctk.CTkFont(family="Inter", size=11, weight="bold"), text_color="#727784")
-        self.date_lbl.pack(anchor="e")
+        self.date_lbl = ctk.CTkLabel(info_container, text="", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#596A79")
+        self.date_lbl.grid(row=1, column=0, sticky="e", padx=(0, 18))
         
         # Icons separator
         separator_right = ctk.CTkFrame(right_frame, width=2, height=28, fg_color="#cbd5e1")
@@ -97,9 +95,9 @@ class HeaderBar(ctk.CTkFrame):
         icons_frame.pack(side="left")
         
         try:
-            from utils.path_helper import get_resource_path
-            icon_key = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/pengaturan.png")), size=(18, 18))
-            icon_user = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/support.png")), size=(18, 18))
+            from utils.path_helper import load_svg_icon
+            icon_key = load_svg_icon("assets/icons/pengaturan.svg", size=(18, 18))
+            icon_user = load_svg_icon("assets/icons/support.svg", size=(18, 18))
             icons_data = [(icon_key, self._ganti_credentials), (icon_user, self._show_user_manual)]
         except Exception as e:
             import logging
@@ -109,7 +107,7 @@ class HeaderBar(ctk.CTkFrame):
         for img, cmd in icons_data:
             b = ctk.CTkButton(
                 icons_frame, text="", image=img, width=32, height=32,
-                fg_color="transparent", hover_color="#eff4ff",
+                fg_color="transparent", hover_color="#F1F4F7",
                 command=cmd, corner_radius=16
             )
             b.pack(side="left", padx=4)
@@ -149,10 +147,10 @@ class HeaderBar(ctk.CTkFrame):
     def update_ntp_status(self, state: NTPState):
         if state.status == NTPStatus.SYNCED:
             self.ntp_icon.configure(text_color="#006a61")
-            self.ntp_lbl.configure(text="NTP SYNCED")
+            self.ntp_lbl.configure(text="NTP tersinkron")
         elif state.status == NTPStatus.HOLD:
             self.ntp_icon.configure(text_color="#ba1a1a")
             self.ntp_lbl.configure(text="NTP ERROR")
         else:
-            self.ntp_icon.configure(text_color="#d97706")
-            self.ntp_lbl.configure(text="SYNCING...")
+            self.ntp_icon.configure(text_color="#936100")
+            self.ntp_lbl.configure(text="Sinkronisasi…")

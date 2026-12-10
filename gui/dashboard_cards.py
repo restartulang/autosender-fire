@@ -6,31 +6,30 @@ class DashboardCards(ctk.CTkFrame):
     def __init__(self, master, **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
 
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=1)
-        self.grid_columnconfigure(2, weight=1)
+        self.grid_columnconfigure(0, weight=1, uniform="summary")
+        self.grid_columnconfigure(1, weight=1, uniform="summary")
+        self.grid_columnconfigure(2, weight=1, uniform="summary")
         self.grid_rowconfigure(0, weight=0)
         
-        from PIL import Image
-        from utils.path_helper import get_resource_path
+        from utils.path_helper import load_svg_icon
         
-        self.img_antri = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/antri.png")), size=(18, 18))
-        self.img_berhasil = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/berhasil.png")), size=(18, 18))
-        self.img_gagal = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/gagal.png")), size=(18, 18))
+        self.img_antri = load_svg_icon("assets/icons/antri.svg", size=(18, 18))
+        self.img_berhasil = load_svg_icon("assets/icons/berhasil.svg", size=(18, 18))
+        self.img_gagal = load_svg_icon("assets/icons/gagal.svg", size=(18, 18))
 
-        self.card_antri = self._create_card(0, "SEDANG ANTRE", 
-                                            num_color="#0b1c30", 
-                                            icon_bg="#e5eeff", 
+        self.card_antri = self._create_card(0, "Sedang antre", 
+                                            num_color="#1D2C3B", 
+                                            icon_bg="#E5EDF5", 
                                             icon_image=self.img_antri)
         
-        self.card_berhasil = self._create_card(1, "BERHASIL", 
+        self.card_berhasil = self._create_card(1, "Berhasil", 
                                                num_color="#006a61", 
-                                               icon_bg="#86f2e4", 
+                                               icon_bg="#DAEEE7", 
                                                icon_image=self.img_berhasil)
         
-        self.card_gagal = self._create_card(2, "GAGAL", 
+        self.card_gagal = self._create_card(2, "Gagal", 
                                             num_color="#ba1a1a", 
-                                            icon_bg="#ffdad6", 
+                                            icon_bg="#F7E4E1", 
                                             icon_image=self.img_gagal)
 
         self.current_date = None
@@ -42,37 +41,18 @@ class DashboardCards(ctk.CTkFrame):
         self.after(5000, self._start_periodic_refresh)
 
     def _create_card(self, col, title, num_color, icon_bg, icon_image):
-        card = ctk.CTkFrame(self, fg_color="#FFFFFF", border_color="#e2e8f0",
-                            border_width=1, corner_radius=4, height=100)
-        card.grid(row=0, column=col, sticky="ew", padx=(0, 16) if col < 2 else 0, pady=0)
+        card = ctk.CTkFrame(self, fg_color="white", border_color="#DCE3E9",
+                            border_width=1, corner_radius=10, height=70)
+        card.grid(row=0, column=col, sticky="ew", padx=(0, 12) if col < 2 else 0)
         card.pack_propagate(False)
-        card.grid_propagate(False)
-
-        # Top frame (Title + Icon)
-        top_frame = ctk.CTkFrame(card, fg_color="transparent")
-        top_frame.pack(fill="x", padx=(20, 20), pady=(16, 0))
-
-        title_label = ctk.CTkLabel(top_frame, text=title,
-                                   font=ctk.CTkFont(family="Inter", size=12, weight="bold"),
-                                   text_color="#64748b")
-        title_label.pack(side="left", anchor="n", pady=5)
-
-        icon_frame = ctk.CTkFrame(top_frame, fg_color=icon_bg, width=32, height=32, corner_radius=16)
-        icon_frame.pack(side="right", anchor="n")
-        icon_frame.pack_propagate(False)
-        
-        icon_label = ctk.CTkLabel(icon_frame, text="", image=icon_image)
-        icon_label.place(relx=0.5, rely=0.5, anchor="center")
-
-        # Bottom frame (Number)
-        bottom_frame = ctk.CTkFrame(card, fg_color="transparent")
-        bottom_frame.pack(fill="x", padx=(20, 20), side="bottom", pady=(0, 16))
-
-        value_label = ctk.CTkLabel(bottom_frame, text="0",
-                                   font=ctk.CTkFont(family="Inter", size=28, weight="bold"),
-                                   text_color=num_color)
-        value_label.pack(side="left", anchor="sw")
-
+        icon = ctk.CTkLabel(card, text="", image=icon_image, fg_color=icon_bg,
+                            width=34, height=34, corner_radius=8)
+        icon.pack(side="left", padx=(16, 10))
+        ctk.CTkLabel(card, text=title, text_color="#435361",
+                     font=ctk.CTkFont(family="Segoe UI", size=14)).pack(side="left")
+        value_label = ctk.CTkLabel(card, text="0", text_color=num_color,
+                                   font=ctk.CTkFont(family="Segoe UI", size=28, weight="bold"))
+        value_label.pack(side="right", padx=16)
         return value_label
 
     def refresh(self, date_str="NO_CHANGE"):

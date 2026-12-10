@@ -23,3 +23,17 @@ def set_window_icon(window):
         window.after(250, lambda: window.iconbitmap(icon_path))
     except Exception as e:
         pass
+
+
+def load_svg_icon(relative_path: str, size: tuple[int, int] = (18, 18)):
+    """Render an SVG asset at 2x scale into a crisp transparent CTkImage."""
+    import io
+    import customtkinter as ctk
+    import resvg_py
+    from PIL import Image
+
+    with open(get_resource_path(relative_path), "r", encoding="utf-8") as f:
+        svg_data = f.read()
+    png_bytes = resvg_py.svg_to_bytes(svg_data, width=size[0] * 2, height=size[1] * 2)
+    img = Image.open(io.BytesIO(png_bytes))
+    return ctk.CTkImage(light_image=img, size=size)

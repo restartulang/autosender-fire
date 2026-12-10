@@ -16,7 +16,7 @@ class InputPanel(ctk.CTkFrame):
         self.dashboard = dashboard
         
         # ── Frame Config ─────────────────────────────────────
-        self.configure(fg_color="#FFFFFF", border_color="#e2e8f0", border_width=1, corner_radius=4)
+        self.configure(fg_color="#FFFFFF", border_color="#e2e8f0", border_width=1, corner_radius=8)
         
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=0)
@@ -29,35 +29,27 @@ class InputPanel(ctk.CTkFrame):
         
         # Header (Icon + Title)
         header_frame = ctk.CTkFrame(self, fg_color="transparent")
-        header_frame.grid(row=0, column=0, sticky="ew", padx=24, pady=(24, 12))
+        header_frame.grid(row=0, column=0, sticky="ew", padx=24, pady=(16, 0))
         
         from utils.path_helper import get_resource_path
-        icon_input = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/input_data.png")), size=(24, 24))
-        icon_lbl = ctk.CTkLabel(header_frame, text="", image=icon_input)
-        icon_lbl.pack(side="left", padx=(0, 8))
-        
-        title_lbl = ctk.CTkLabel(header_frame, text="Input Data", font=ctk.CTkFont(family="Inter", size=20, weight="bold"), text_color="#0b1c30")
+        title_lbl = ctk.CTkLabel(header_frame, text="Input sandi cuaca", font=ctk.CTkFont(family="Segoe UI", size=20, weight="bold"), text_color="#1D2C3B")
         title_lbl.pack(side="left")
         
-        # Subtitle Label
-        lbl_subtitle = ctk.CTkLabel(self, text="Masukkan kode sandi cuaca untuk diproses ke jaringan transmisi.", font=ctk.CTkFont(family="Inter", size=14), text_color="#414753", wraplength=400, justify="left")
-        lbl_subtitle.grid(row=1, column=0, sticky="w", padx=24, pady=(0, 24))
-        
-        # Input Data Label
-        lbl_input = ctk.CTkLabel(self, text="SANDI CUACA (SYNOP/TAFOR/METAR/WXREV)", font=ctk.CTkFont(family="Inter", size=11, weight="bold"), text_color="#727784")
+        # Supported report types
+        lbl_input = ctk.CTkLabel(self, text="SYNOP  /  TAFOR  /  METAR  /  WXREV", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#596A79")
         lbl_input.grid(row=2, column=0, sticky="w", padx=24, pady=(0, 4))
         
         # Textbox (expands to fill middle)
-        self.textbox = ctk.CTkTextbox(self, font=ctk.CTkFont(family="JetBrains Mono", size=14),
-                                      fg_color="#ffffff", text_color="#0b1c30",
-                                      border_color="#e2e8f0", border_width=1, corner_radius=4,
+        self.textbox = ctk.CTkTextbox(self, font=ctk.CTkFont(family="Consolas", size=14),
+                                      fg_color="#F8FAFB", text_color="#1D2C3B",
+                                      border_color="#e2e8f0", border_width=1, corner_radius=8,
                                       wrap="word")
         self.textbox.grid(row=3, column=0, sticky="nsew", padx=24, pady=(0, 12))
         self.textbox.bind("<KeyRelease>", self._on_text_change)
         
         self.placeholder_text = "AAXX 12124 97502 11502 82205 10284 20246\n39905 40118 57014..."
         self.textbox.insert("0.0", self.placeholder_text)
-        self.textbox.configure(text_color="#c1c6d5")
+        self.textbox.configure(text_color="#8998A5")
         self.textbox.bind("<FocusIn>", self._clear_placeholder)
         self.textbox.bind("<FocusOut>", self._add_placeholder)
         self._is_placeholder = True
@@ -73,33 +65,34 @@ class InputPanel(ctk.CTkFrame):
         self.preview_frame = ctk.CTkFrame(self, fg_color="transparent")
         self.preview_frame.grid(row=5, column=0, sticky="ew", padx=24, pady=(0, 16))
         
-        self.lbl_tipe = ctk.CTkLabel(self.preview_frame, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color="#0066cc")
+        self.lbl_tipe = ctk.CTkLabel(self.preview_frame, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color="#23558A")
         self.lbl_tipe.pack(side="left")
-        self.lbl_target = ctk.CTkLabel(self.preview_frame, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color="#0b1c30")
+        self.lbl_target = ctk.CTkLabel(self.preview_frame, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color="#1D2C3B")
         self.lbl_target.pack(side="right")
         
         # Bottom Area
         bottom_frame = ctk.CTkFrame(self, fg_color="transparent")
-        bottom_frame.grid(row=6, column=0, sticky="ew", padx=24, pady=24)
+        bottom_frame.grid(row=6, column=0, sticky="ew", padx=24, pady=(0, 16))
         
-        icon_send = ctk.CTkImage(light_image=Image.open(get_resource_path("assets/icons/send.png")), size=(18, 18))
+        from utils.path_helper import load_svg_icon
+        icon_send = load_svg_icon("assets/icons/send.svg", size=(18, 18))
         self.btn_proses = ctk.CTkButton(bottom_frame, text=" Proses & Jadwalkan", image=icon_send,
-                                        font=ctk.CTkFont(family="Inter", size=16, weight="bold"),
-                                        fg_color="#004e9f", hover_color="#003d7c", text_color="#FFFFFF",
-                                        height=48, corner_radius=4, command=self._on_proses)
+                                        font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold"),
+                                        fg_color="#23558A", hover_color="#193F69", text_color="#FFFFFF",
+                                        height=42, corner_radius=8, command=self._on_proses)
         self.btn_proses.pack(fill="x", side="top")
 
     def _clear_placeholder(self, event):
         if self._is_placeholder:
             self.textbox.delete("0.0", "end")
-            self.textbox.configure(text_color="#0b1c30")
+            self.textbox.configure(text_color="#1D2C3B")
             self._is_placeholder = False
 
     def _add_placeholder(self, event):
         text = self.textbox.get("0.0", "end-1c").strip()
         if not text:
             self.textbox.insert("0.0", self.placeholder_text)
-            self.textbox.configure(text_color="#c1c6d5")
+            self.textbox.configure(text_color="#8998A5")
             self._is_placeholder = True
 
     def _on_text_change(self, event):
@@ -124,13 +117,13 @@ class InputPanel(ctk.CTkFrame):
             return
 
         if res.is_valid:
-            self.lbl_tipe.configure(text=f"Tipe: {res.tipe}", text_color="#0066cc")
+            self.lbl_tipe.configure(text=f"Tipe: {res.tipe}", text_color="#23558A")
             target = res.target_utc
             if target.hour == 0 and target.minute == 0 and target.second == 0:
                 formatted_utc = (target - timedelta(days=1)).strftime('%d / 24:00')
             else:
                 formatted_utc = target.strftime('%d / %H:%M')
-            self.lbl_target.configure(text=f"Target UTC: {formatted_utc}Z", text_color="#0b1c30")
+            self.lbl_target.configure(text=f"Target UTC: {formatted_utc}Z", text_color="#1D2C3B")
             self.lbl_error.configure(text="")
         else:
             self.lbl_tipe.configure(text="Tipe: Invalid", text_color="#ba1a1a")

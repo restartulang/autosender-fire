@@ -1,4 +1,5 @@
 import asyncio
+import gc
 import logging
 import os
 import sys
@@ -109,6 +110,11 @@ class CamoufoxBot:
             "user_data_dir": profile_dir,
             "os": host_os,
             "canvas_noise": False,
+            "firefox_user_prefs": {
+                "dom.ipc.processCount": 1,
+                "browser.cache.memory.capacity": 16384,
+                "browser.sessionhistory.max_entries": 2,
+            },
         }
 
     async def _goto_and_settle(self, page, url: str) -> None:
@@ -176,50 +182,53 @@ class CamoufoxBot:
     ) -> SendResult:
         clean_sandi = sandi_text.strip()
 
-        async with AsyncCamoufox(**self._browser_kwargs()) as context:
-            page = context.pages[0] if context.pages else await context.new_page()
-            page.set_default_timeout(config.CMSS_TIMEOUT_MS)
+        try:
+            async with AsyncCamoufox(**self._browser_kwargs()) as context:
+                page = context.pages[0] if context.pages else await context.new_page()
+                page.set_default_timeout(config.CMSS_TIMEOUT_MS)
 
-            # STEP 1-3: Buka login/session lalu pastikan berada di halaman GTS
-            await self._open_gts_page(page, username, password)
-            logger.info(f"[CAMOUFOX] Sesi login siap, ID#{log_id}")
+                # STEP 1-3: Buka login/session lalu pastikan berada di halaman GTS
+                await self._open_gts_page(page, username, password)
+                logger.info(f"[CAMOUFOX] Sesi login siap, ID#{log_id}")
 
-            # STEP 4: Fokus ke textarea lalu tempel dari clipboard (Control+v)
-            textarea = page.locator(_TEXTAREA_SELECTOR).first
-            await textarea.wait_for(state="visible", timeout=config.CMSS_TIMEOUT_MS)
-            pyperclip.copy(clean_sandi)
-            try:
-                await textarea.click()
-                await asyncio.sleep(0.3)
-                await page.keyboard.press("Control+v")
-                # ponytail: Playwright Firefox synthetic Control+v does not read OS clipboard; fill from clipboard if empty
-                if (await textarea.input_value() or "").strip() != clean_sandi:
-                    await textarea.fill(pyperclip.paste().strip())
-                await asyncio.sleep(0.5)
-
-                # STEP 5: Verifikasi isi (anti-silent-fail)
-                actual_value = (await textarea.input_value() or "").strip()
-                if actual_value != clean_sandi:
-                    raise ValueError("Verifikasi input gagal: konten tidak cocok")
-            finally:
+                # STEP 4: Fokus ke textarea lalu tempel dari clipboard (Control+v)
+                textarea = page.locator(_TEXTAREA_SELECTOR).first
+                await textarea.wait_for(state="visible", timeout=config.CMSS_TIMEOUT_MS)
+                pyperclip.copy(clean_sandi)
                 try:
-                    pyperclip.copy("")
-                except Exception:
-                    pass
+                    await textarea.click()
+                    await asyncio.sleep(0.3)
+                    await page.keyboard.press("Control+v")
+                    # ponytail: Playwright Firefox synthetic Control+v does not read OS clipboard; fill from clipboard if empty
+                    if (await textarea.input_value() or "").strip() != clean_sandi:
+                        await textarea.fill(pyperclip.paste().strip())
+                    await asyncio.sleep(0.5)
 
-            # Berhenti setelah paste & verifikasi (tombol Send sengaja tidak ditekan)
-            await asyncio.sleep(3)
-            duration_ms = int((time.time() - start_time) * 1000)
-            success_msg = "Sandi tertempel (tombol Send tidak ditekan)"
-            logger.info(f"[CAMOUFOX] {success_msg} ID#{log_id} ({duration_ms}ms)")
-            return SendResult(
-                success=True,
-                http_status=200,
-                confirm_text=success_msg,
-                retry_count=0,
-                error_message="",
-                duration_ms=duration_ms,
-            )
+                    # STEP 5: Verifikasi isi (anti-silent-fail)
+                    actual_value = (await textarea.input_value() or "").strip()
+                    if actual_value != clean_sandi:
+                        raise ValueError("Verifikasi input gagal: konten tidak cocok")
+                finally:
+                    try:
+                        pyperclip.copy("")
+                    except Exception:
+                        pass
+
+                # Berhenti setelah paste & verifikasi (tombol Send sengaja tidak ditekan)
+                await asyncio.sleep(3)
+                duration_ms = int((time.time() - start_time) * 1000)
+                success_msg = "Sandi tertempel (tombol Send tidak ditekan)"
+                logger.info(f"[CAMOUFOX] {success_msg} ID#{log_id} ({duration_ms}ms)")
+                return SendResult(
+                    success=True,
+                    http_status=200,
+                    confirm_text=success_msg,
+                    retry_count=0,
+                    error_message="",
+                    duration_ms=duration_ms,
+                )
+        finally:
+            gc.collect()
 
     async def check_login(self) -> bool:
         from utils.credentials import get_credentials

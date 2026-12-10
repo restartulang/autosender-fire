@@ -25,7 +25,7 @@ class AutosenderApp(ctk.CTk):
         set_window_icon(self)
         self.geometry("1280x720")
         self.minsize(1100, 600)
-        self.configure(fg_color="#f8f9ff")
+        self.configure(fg_color="#F4F6F8")
 
         self.gui_queue       = queue.Queue()
         self.sidebar_visible = False
@@ -67,11 +67,11 @@ class AutosenderApp(ctk.CTk):
         self.content_frame.grid(row=1, column=0, sticky="nsew", padx=20)
         self.content_frame.grid_rowconfigure(0, weight=0)
         self.content_frame.grid_rowconfigure(1, weight=1)
-        self.content_frame.grid_columnconfigure(0, weight=0, minsize=440)
+        self.content_frame.grid_columnconfigure(0, weight=0, minsize=420)
         self.content_frame.grid_columnconfigure(1, weight=1)
 
         self.dashboard = DashboardCards(self.content_frame)
-        self.dashboard.grid(row=0, column=1, sticky="ew", pady=(0, 20))
+        self.dashboard.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 14))
 
         self.queue_panel = QueuePanel(self.content_frame, self.ntp_manager, self.scheduler)
         self.queue_panel.grid(row=1, column=1, sticky="nsew")
@@ -81,14 +81,14 @@ class AutosenderApp(ctk.CTk):
         self.input_panel = InputPanel(
             self.content_frame, self.ntp_manager, self.queue_panel, self.dashboard
         )
-        self.input_panel.grid(row=0, column=0, rowspan=2, sticky="nsew", padx=(0, 20))
+        self.input_panel.grid(row=1, column=0, sticky="nsew", padx=(0, 20))
 
         footer = ctk.CTkLabel(
             self.main_area,
-            text="© 2026 AUTOSENDER V.2.1 — BMKG STASIUN METEOROLOGI PATTIMURA AMBON",
-            font=ctk.CTkFont(size=10, weight="bold"), text_color="#727784"
+            text="© 2026 BMKG  ·  Stasiun Meteorologi Pattimura Ambon  ·  Autosender v2.1",
+            font=ctk.CTkFont(size=10, weight="bold"), text_color="#596A79"
         )
-        footer.grid(row=2, column=0, sticky="s", pady=(10, 20))
+        footer.grid(row=2, column=0, sticky="s", pady=(4, 6))
 
         self.ntp_manager.register_callback(self.header_bar.update_ntp_status)
         
