@@ -48,12 +48,12 @@ class SupportModal(ctk.CTkToplevel):
         info_frame1 = ctk.CTkFrame(body_frame, fg_color="transparent")
         info_frame1.pack(fill="x")
         ctk.CTkLabel(info_frame1, text="Versi Aplikasi", text_color="#596A79").pack(side="left")
-        ctk.CTkLabel(info_frame1, text="v2.2.0-stable", text_color="#23558A", font=ctk.CTkFont(family="Consolas", weight="bold")).pack(side="right")
+        ctk.CTkLabel(info_frame1, text="v2.4.1-stable", text_color="#23558A", font=ctk.CTkFont(family="Consolas", weight="bold")).pack(side="right")
         
         info_frame2 = ctk.CTkFrame(body_frame, fg_color="transparent")
         info_frame2.pack(fill="x", pady=(5,0))
         ctk.CTkLabel(info_frame2, text="Terakhir Update", text_color="#596A79").pack(side="left")
-        ctk.CTkLabel(info_frame2, text="28 Juni 2026", text_color="#435361").pack(side="right")
+        ctk.CTkLabel(info_frame2, text="11 Desember 2026", text_color="#435361").pack(side="right")
         
         # Footer
         footer_frame = ctk.CTkFrame(self, fg_color="#F1F4F7", corner_radius=0, height=60)
