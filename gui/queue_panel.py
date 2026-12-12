@@ -92,15 +92,6 @@ class QueuePanel(ctk.CTkFrame):
         right_btn_frame = ctk.CTkFrame(filter_inner, fg_color="transparent")
         right_btn_frame.pack(side="right", padx=20, pady=12)
 
-        self.btn_clear_filter = ctk.CTkButton(
-            right_btn_frame, text="Semua", width=70, height=36,
-            fg_color="#ffffff", text_color="#596A79",
-            hover_color="#F4F6F8", corner_radius=6, border_width=1, border_color="#e2e8f0",
-            font=ctk.CTkFont(family="Segoe UI", size=12),
-            command=self._clear_date_filter
-        )
-        self.btn_clear_filter.pack(side="left", padx=(0, 10))
-
         self.btn_today = ctk.CTkButton(
             right_btn_frame, text="Hari Ini", width=80, height=36,
             fg_color="#23558A", text_color="#ffffff",
@@ -108,11 +99,20 @@ class QueuePanel(ctk.CTkFrame):
             font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
             command=self._go_today
         )
-        self.btn_today.pack(side="left")
+        self.btn_today.pack(side="left", padx=(0, 10))
+
+        self.btn_clear_filter = ctk.CTkButton(
+            right_btn_frame, text="Semua", width=70, height=36,
+            fg_color="#ffffff", text_color="#596A79",
+            hover_color="#F4F6F8", corner_radius=6, border_width=1, border_color="#e2e8f0",
+            font=ctk.CTkFont(family="Segoe UI", size=12),
+            command=self._clear_date_filter
+        )
+        self.btn_clear_filter.pack(side="left")
 
         ctk.CTkFrame(self.filter_bar, fg_color="#e2e8f0", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
 
-        self.date_filter_active = False  # False = show all, True = filter by date
+        self.date_filter_active = True  # True = filter by date (default: Hari Ini), False = show all
 
         # ── Headers ───────────────────────────────────────────────
         self.header_frame = ctk.CTkFrame(self, fg_color="#F4F6F8", height=40, corner_radius=0)
@@ -180,6 +180,10 @@ class QueuePanel(ctk.CTkFrame):
             self.indicator_antri.configure(fg_color="transparent")
             self.btn_tab_riwayat.configure(fg_color="#ffffff", text_color="#23558A")
             self.indicator_riwayat.configure(fg_color="#23558A")
+            # Default to "Hari Ini" whenever switching to Riwayat tab
+            self.selected_date = datetime.now().strftime('%Y-%m-%d')
+            self.date_filter_active = True
+            self.btn_date_display.configure(text=self._format_display_date(self.selected_date))
             # Show filter bar before the header
             self.filter_bar.pack(fill="x", before=self.header_frame)
             self.refresh_riwayat()
@@ -510,7 +514,10 @@ class QueuePanel(ctk.CTkFrame):
         self.selected_date = dt.strftime('%Y-%m-%d')
         self.date_filter_active = True
         self.current_page = 1
+        self.btn_date_display.configure(text=self._format_display_date(self.selected_date))
         self.refresh_riwayat()
+        if hasattr(self, 'on_date_change'):
+            self.on_date_change(self.selected_date)
 
     def _next_day(self):
         """Go to next day."""
