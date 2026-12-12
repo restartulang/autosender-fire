@@ -85,7 +85,7 @@ class AutosenderApp(ctk.CTk):
 
         footer = ctk.CTkLabel(
             self.main_area,
-            text="© 2026 BMKG  ·  Stasiun Meteorologi Pattimura Ambon  ·  Autosender v2.1",
+            text="© 2026 BMKG  ·  Stasiun Meteorologi Pattimura Ambon  ·  Autosender v2.4.1",
             font=ctk.CTkFont(size=10, weight="bold"), text_color="#596A79"
         )
         footer.grid(row=2, column=0, sticky="s", pady=(4, 6))
