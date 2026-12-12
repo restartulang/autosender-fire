@@ -22,83 +22,102 @@ class HumanVerificationError(RuntimeError):
     """Raised when a manual human verification / Cloudflare challenge appears."""
 
 
+def _is_retryable_error(exc: Exception) -> bool:
+    error_str = str(exc)
+    error_type = type(exc).__name__
+    return (
+        "TargetClosed" not in error_type
+        and "has been closed" not in error_str.lower()
+        and (
+            "Timeout" in error_type
+            or "timeout" in error_str.lower()
+            or "Server Error" in error_str
+            or "connection" in error_str.lower()
+            or "net::" in error_str.lower()
+        )
+    )
+
+
 class CamoufoxBot:
     async def send(self, sandi_text: str, log_id: int = 0) -> SendResult:
-        start = time.time()
+        results = await self.send_batch([{"id": log_id, "isi_sandi": sandi_text}])
+        return results[0]
+
+    async def send_batch(self, items: list[dict]) -> list[SendResult]:
+        if not items:
+            return []
+
         from utils.credentials import get_credentials
 
         try:
             username, password = get_credentials()
         except Exception as e:
-            return SendResult(
-                success=False,
-                http_status=0,
-                confirm_text="",
-                retry_count=0,
-                error_message=str(e),
-                duration_ms=0,
-            )
+            return [
+                SendResult(
+                    success=False,
+                    http_status=0,
+                    confirm_text="",
+                    retry_count=0,
+                    error_message=str(e),
+                    duration_ms=0,
+                )
+                for _ in items
+            ]
 
+        results: list[SendResult] = []
+        idx = 0
         retry_count = 0
-        while retry_count <= config.CMSS_MAX_RETRIES:
+
+        while idx < len(items):
+            item = items[idx]
+            log_id = item.get("id", 0)
             try:
-                res = await self._execute_send(sandi_text, log_id, username, password, start)
-                res.retry_count = retry_count
-                return res
+                idx_after, batch_res = await self._execute_batch_session(
+                    items[idx:], username, password, retry_count
+                )
+                results.extend(batch_res)
+                idx += idx_after
+                retry_count = 0
             except HumanVerificationError as e:
                 logger.warning(f"[CAMOUFOX] Verifikasi manual diperlukan ID#{log_id}: {e}")
-                return SendResult(
-                    success=False,
-                    http_status=0,
-                    confirm_text="",
-                    retry_count=retry_count,
-                    error_message=str(e),
-                    duration_ms=int((time.time() - start) * 1000),
-                )
-            except Exception as e:
-                error_str = str(e)
-                error_type = type(e).__name__
-                is_retryable = (
-                    "TargetClosed" not in error_type
-                    and "has been closed" not in error_str.lower()
-                    and (
-                        "Timeout" in error_type
-                        or "timeout" in error_str.lower()
-                        or "Server Error" in error_str
-                        or "connection" in error_str.lower()
-                        or "net::" in error_str.lower()
-                    )
-                )
-
-                if is_retryable:
-                    retry_count += 1
-                    if retry_count <= config.CMSS_MAX_RETRIES:
-                        delay = 2 ** retry_count
-                        logger.warning(
-                            f"[CAMOUFOX] Retry {retry_count}/{config.CMSS_MAX_RETRIES} ID#{log_id} "
-                            f"dalam {delay}s karena: {error_str}"
+                for rem in items[idx:]:
+                    results.append(
+                        SendResult(
+                            success=False,
+                            http_status=0,
+                            confirm_text="",
+                            retry_count=retry_count,
+                            error_message=str(e),
+                            duration_ms=0,
                         )
-                        await asyncio.sleep(delay)
-                        continue
+                    )
+                break
+            except Exception as e:
+                if _is_retryable_error(e) and retry_count < config.CMSS_MAX_RETRIES:
+                    retry_count += 1
+                    delay = 2 ** retry_count
+                    logger.warning(
+                        f"[CAMOUFOX] Retry {retry_count}/{config.CMSS_MAX_RETRIES} ID#{log_id} "
+                        f"dalam {delay}s karena: {e}"
+                    )
+                    await asyncio.sleep(delay)
+                    continue
 
                 logger.exception(f"[CAMOUFOX] Crash ID#{log_id}: {e}")
-                return SendResult(
-                    success=False,
-                    http_status=0,
-                    confirm_text="",
-                    retry_count=retry_count,
-                    error_message=error_str,
-                    duration_ms=int((time.time() - start) * 1000),
+                results.append(
+                    SendResult(
+                        success=False,
+                        http_status=0,
+                        confirm_text="",
+                        retry_count=retry_count,
+                        error_message=str(e),
+                        duration_ms=0,
+                    )
                 )
+                idx += 1
+                retry_count = 0
 
-        return SendResult(
-            success=False,
-            http_status=0,
-            confirm_text="",
-            retry_count=retry_count,
-            error_message="Max retries reached",
-            duration_ms=int((time.time() - start) * 1000),
-        )
+        return results
 
     def _browser_kwargs(self) -> dict:
         profile_dir = os.path.abspath(config.CAMOUFOX_USER_DATA_DIR)
@@ -123,7 +142,6 @@ class CamoufoxBot:
             await page.wait_for_load_state("networkidle", timeout=5000)
         except Exception:
             pass
-        # Tunggu sebentar jika form login, textarea, atau Cloudflare dirender via JS
         try:
             await page.locator(
                 f"{_USER_SELECTOR}, {_TEXTAREA_SELECTOR}, {_CF_IFRAME_SELECTOR}"
@@ -172,61 +190,91 @@ class CamoufoxBot:
 
         logger.info(f"[CAMOUFOX] Halaman target siap: {page.url} (title={await page.title()!r})")
 
-    async def _execute_send(
+    async def _paste_and_verify(
         self,
+        page,
         sandi_text: str,
         log_id: int,
-        username: str,
-        password: str,
-        start_time: float,
+        clear_first: bool,
+        pause_sec: float,
     ) -> SendResult:
+        item_start = time.time()
         clean_sandi = sandi_text.strip()
 
+        textarea = page.locator(_TEXTAREA_SELECTOR).first
+        await textarea.wait_for(state="visible", timeout=config.CMSS_TIMEOUT_MS)
+        if clear_first:
+            await textarea.fill("")
+
+        pyperclip.copy(clean_sandi)
+        try:
+            await textarea.click()
+            await asyncio.sleep(0.3)
+            await page.keyboard.press("Control+v")
+            # ponytail: Playwright Firefox synthetic Control+v does not read OS clipboard; fill from clipboard if empty
+            if (await textarea.input_value() or "").strip() != clean_sandi:
+                await textarea.fill(pyperclip.paste().strip())
+            await asyncio.sleep(0.5)
+
+            actual_value = (await textarea.input_value() or "").strip()
+            if actual_value != clean_sandi:
+                raise ValueError("Verifikasi input gagal: konten tidak cocok")
+        finally:
+            try:
+                pyperclip.copy("")
+            except Exception:
+                pass
+
+        if pause_sec > 0:
+            await asyncio.sleep(pause_sec)
+
+        duration_ms = int((time.time() - item_start) * 1000)
+        success_msg = "Sandi tertempel (tombol Send tidak ditekan)"
+        logger.info(f"[CAMOUFOX] {success_msg} ID#{log_id} ({duration_ms}ms)")
+        return SendResult(
+            success=True,
+            http_status=200,
+            confirm_text=success_msg,
+            retry_count=0,
+            error_message="",
+            duration_ms=duration_ms,
+        )
+
+    async def _execute_batch_session(
+        self,
+        items: list[dict],
+        username: str,
+        password: str,
+        retry_count: int,
+    ) -> tuple[int, list[SendResult]]:
+        done_results: list[SendResult] = []
         try:
             async with AsyncCamoufox(**self._browser_kwargs()) as context:
                 page = context.pages[0] if context.pages else await context.new_page()
                 page.set_default_timeout(config.CMSS_TIMEOUT_MS)
 
-                # STEP 1-3: Buka login/session lalu pastikan berada di halaman GTS
                 await self._open_gts_page(page, username, password)
-                logger.info(f"[CAMOUFOX] Sesi login siap, ID#{log_id}")
+                logger.info(f"[CAMOUFOX] Sesi login siap untuk {len(items)} sandi")
 
-                # STEP 4: Fokus ke textarea lalu tempel dari clipboard (Control+v)
-                textarea = page.locator(_TEXTAREA_SELECTOR).first
-                await textarea.wait_for(state="visible", timeout=config.CMSS_TIMEOUT_MS)
-                pyperclip.copy(clean_sandi)
-                try:
-                    await textarea.click()
-                    await asyncio.sleep(0.3)
-                    await page.keyboard.press("Control+v")
-                    # ponytail: Playwright Firefox synthetic Control+v does not read OS clipboard; fill from clipboard if empty
-                    if (await textarea.input_value() or "").strip() != clean_sandi:
-                        await textarea.fill(pyperclip.paste().strip())
-                    await asyncio.sleep(0.5)
-
-                    # STEP 5: Verifikasi isi (anti-silent-fail)
-                    actual_value = (await textarea.input_value() or "").strip()
-                    if actual_value != clean_sandi:
-                        raise ValueError("Verifikasi input gagal: konten tidak cocok")
-                finally:
+                for i, item in enumerate(items):
+                    is_last = i == len(items) - 1
                     try:
-                        pyperclip.copy("")
+                        res = await self._paste_and_verify(
+                            page,
+                            item.get("isi_sandi", ""),
+                            item.get("id", 0),
+                            clear_first=(i > 0),
+                            pause_sec=3.0 if is_last else 0.8,
+                        )
+                        res.retry_count = retry_count if i == 0 else 0
+                        done_results.append(res)
                     except Exception:
-                        pass
+                        # Return progress so caller only retries/fails from the broken item onward
+                        if done_results:
+                            return len(done_results), done_results
+                        raise
 
-                # Berhenti setelah paste & verifikasi (tombol Send sengaja tidak ditekan)
-                await asyncio.sleep(3)
-                duration_ms = int((time.time() - start_time) * 1000)
-                success_msg = "Sandi tertempel (tombol Send tidak ditekan)"
-                logger.info(f"[CAMOUFOX] {success_msg} ID#{log_id} ({duration_ms}ms)")
-                return SendResult(
-                    success=True,
-                    http_status=200,
-                    confirm_text=success_msg,
-                    retry_count=0,
-                    error_message="",
-                    duration_ms=duration_ms,
-                )
+                return len(done_results), done_results
         finally:
             gc.collect()
 

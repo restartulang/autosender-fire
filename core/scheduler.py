@@ -69,24 +69,40 @@ class Scheduler:
         asyncio.run(self._sender_loop())
         
     async def _sender_loop(self):
+        deferred = []
         while not self._stop_evt.is_set():
             try:
-                item = self.send_queue.get_nowait()
-                res = await self.sender.send(item['isi_sandi'], log_id=item['id'])
-                
-                status = 'Berhasil' if res.success else 'Gagal'
-                waktu_kirim = self.ntp_manager.get_accurate_utc().strftime('%Y-%m-%dT%H:%M:%SZ')
-                
-                db.update_status(
-                    item['id'], 
-                    status, 
-                    error_message=res.error_message, 
-                    waktu_kirim_utc=waktu_kirim, 
-                    durasi_kirim_ms=res.duration_ms
-                )
-                self._processing_ids.discard(item['id'])
-                self.send_queue.task_done()
-                
+                first = deferred.pop(0) if deferred else self.send_queue.get_nowait()
+                batch = [first]
+                batch_hour = (first.get('target_utc') or '')[:13]
+
+                while True:
+                    try:
+                        nxt = self.send_queue.get_nowait()
+                    except queue.Empty:
+                        break
+                    if (nxt.get('target_utc') or '')[:13] == batch_hour:
+                        batch.append(nxt)
+                    else:
+                        deferred.append(nxt)
+
+                try:
+                    results = await self.sender.send_batch(batch)
+                    waktu_kirim = self.ntp_manager.get_accurate_utc().strftime('%Y-%m-%dT%H:%M:%SZ')
+                    for item, res in zip(batch, results):
+                        status = 'Berhasil' if res.success else 'Gagal'
+                        db.update_status(
+                            item['id'],
+                            status,
+                            error_message=res.error_message,
+                            waktu_kirim_utc=waktu_kirim,
+                            durasi_kirim_ms=res.duration_ms,
+                        )
+                finally:
+                    for item in batch:
+                        self._processing_ids.discard(item['id'])
+                        self.send_queue.task_done()
+
                 if hasattr(self, 'on_send_complete') and self.on_send_complete:
                     self.gui_queue.put(self.on_send_complete)
             except queue.Empty:

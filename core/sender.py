@@ -16,6 +16,9 @@ class BaseSender(ABC):
     @abstractmethod
     async def send(self, sandi_text: str, log_id: int = 0) -> SendResult:
         pass
+
+    async def send_batch(self, items: list[dict]) -> list[SendResult]:
+        return [await self.send(it['isi_sandi'], log_id=it['id']) for it in items]
         
     @abstractmethod
     async def health_check(self) -> bool:
@@ -43,6 +46,9 @@ class CamoufoxSender(BaseSender):
         
     async def send(self, sandi_text: str, log_id: int = 0) -> SendResult:
         return await self.bot.send(sandi_text, log_id)
+
+    async def send_batch(self, items: list[dict]) -> list[SendResult]:
+        return await self.bot.send_batch(items)
         
     async def health_check(self) -> bool:
         return await self.bot.check_login()
