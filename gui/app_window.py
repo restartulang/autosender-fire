@@ -67,21 +67,20 @@ class AutosenderApp(ctk.CTk):
         self.content_frame.grid(row=1, column=0, sticky="nsew", padx=20)
         self.content_frame.grid_rowconfigure(0, weight=0)
         self.content_frame.grid_rowconfigure(1, weight=1)
-        self.content_frame.grid_columnconfigure(0, weight=0, minsize=420)
-        self.content_frame.grid_columnconfigure(1, weight=1)
+        self.content_frame.grid_columnconfigure((0, 1, 2), weight=1, uniform="summary")
 
         self.dashboard = DashboardCards(self.content_frame)
-        self.dashboard.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 14))
+        self.dashboard.grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, 14))
 
         self.queue_panel = QueuePanel(self.content_frame, self.ntp_manager, self.scheduler)
-        self.queue_panel.grid(row=1, column=1, sticky="nsew")
+        self.queue_panel.grid(row=1, column=1, columnspan=2, sticky="nsew")
 
         self.queue_panel.on_date_change = lambda dt: self.dashboard.refresh(date_str=dt)
 
         self.input_panel = InputPanel(
             self.content_frame, self.ntp_manager, self.queue_panel, self.dashboard
         )
-        self.input_panel.grid(row=1, column=0, sticky="nsew", padx=(0, 20))
+        self.input_panel.grid(row=1, column=0, sticky="nsew", padx=(0, 12))
 
         footer = ctk.CTkLabel(
             self.main_area,

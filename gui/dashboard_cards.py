@@ -41,7 +41,7 @@ class DashboardCards(ctk.CTkFrame):
         self.after(5000, self._start_periodic_refresh)
 
     def _create_card(self, col, title, num_color, icon_bg, icon_image):
-        card = ctk.CTkFrame(self, fg_color="white", border_color="#DCE3E9",
+        card = ctk.CTkFrame(self, fg_color="white", border_color="#e2e8f0",
                             border_width=1, corner_radius=10, height=70)
         card.grid(row=0, column=col, sticky="ew", padx=(0, 12) if col < 2 else 0)
         card.pack_propagate(False)
@@ -49,7 +49,7 @@ class DashboardCards(ctk.CTkFrame):
                             width=34, height=34, corner_radius=8)
         icon.pack(side="left", padx=(16, 10))
         ctk.CTkLabel(card, text=title, text_color="#435361",
-                     font=ctk.CTkFont(family="Segoe UI", size=14)).pack(side="left")
+                     font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold")).pack(side="left")
         value_label = ctk.CTkLabel(card, text="0", text_color=num_color,
                                    font=ctk.CTkFont(family="Segoe UI", size=28, weight="bold"))
         value_label.pack(side="right", padx=16)

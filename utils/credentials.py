@@ -12,7 +12,7 @@ def save_credentials(username: str, password: str) -> None:
         raise ValueError("Username dan password tidak boleh kosong")
     keyring.set_password(SERVICE, 'username', username)
     keyring.set_password(SERVICE, 'password', password)
-    logging.info(f'Credentials tersimpan untuk user: {username}')
+    logging.info(f'Kredensial tersimpan untuk pengguna: {username}')
 
 def get_credentials() -> tuple[str, str]:
     username = keyring.get_password(SERVICE, 'username')
@@ -28,7 +28,7 @@ def has_credentials() -> bool:
     except CredentialNotFoundError:
         return False
     except Exception as e:
-        logging.error(f"Error checking credentials: {e}")
+        logging.error(f"Gagal memeriksa kredensial: {e}")
         return False
 
 def clear_credentials() -> None:
@@ -36,4 +36,4 @@ def clear_credentials() -> None:
         keyring.delete_password(SERVICE, 'username')
         keyring.delete_password(SERVICE, 'password')
     except Exception as e:
-        logging.error(f"Error clearing credentials: {e}")
+        logging.error(f"Gagal menghapus kredensial: {e}")

@@ -10,7 +10,7 @@ class SetupDialog(ctk.CTkToplevel):
         set_window_icon(self)
         
         self.title("Setup Kredensial CMSS")
-        self.geometry("520x420")
+        self.geometry("520x462")
         self.resizable(False, False)
         self.configure(fg_color="#ffffff")
         
@@ -23,15 +23,15 @@ class SetupDialog(ctk.CTkToplevel):
         
         # Container
         container = ctk.CTkFrame(self, fg_color="transparent")
-        container.pack(fill="both", expand=True, padx=40, pady=40)
+        container.pack(fill="both", expand=True, padx=40, pady=32)
         
         # Header
         lbl_title = ctk.CTkLabel(container, text="Konfigurasi Awal", font=ctk.CTkFont(family="Segoe UI", size=24, weight="bold"), text_color="#1e293b")
         lbl_title.pack(pady=(0, 10))
         
-        lbl_info = ctk.CTkLabel(container, text="Masukkan username dan password BMKGSoft\nAnda untuk menghubungkan pengiriman data.", 
+        lbl_info = ctk.CTkLabel(container, text="Masukkan username dan password BMKGSoft\nAnda untuk menghubungkan pengiriman data.\n\nPassword disimpan dengan aman di Windows Credential Manager,\nbukan di file aplikasi.",
                                 font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#64748b", justify="center")
-        lbl_info.pack(pady=(0, 30))
+        lbl_info.pack(pady=(0, 20))
         
         # Username Field
         lbl_user = ctk.CTkLabel(container, text="USERNAME BMKGSOFT", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#475569")
@@ -69,10 +69,10 @@ class SetupDialog(ctk.CTkToplevel):
         btn_frame = ctk.CTkFrame(container, fg_color="transparent")
         btn_frame.pack(fill="x")
         
-        btn_test = ctk.CTkButton(btn_frame, text="Test Koneksi", command=self._test_koneksi, fg_color="#f8fafc", hover_color="#e2e8f0", text_color="#475569", border_width=1, border_color="#cbd5e1", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=40, corner_radius=8)
+        btn_test = ctk.CTkButton(btn_frame, text="Test Koneksi", command=self._test_koneksi, fg_color="#f8fafc", hover_color="#e2e8f0", text_color="#475569", border_width=1, border_color="#cbd5e1", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=44, corner_radius=8)
         btn_test.pack(side="left", fill="x", expand=True, padx=(0, 10))
         
-        btn_save = ctk.CTkButton(btn_frame, text="Simpan Credentials", command=self._simpan, fg_color="#23558A", hover_color="#193F69", text_color="#ffffff", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=40, corner_radius=8)
+        btn_save = ctk.CTkButton(btn_frame, text="Simpan Kredensial", command=self._simpan, fg_color="#23558A", hover_color="#193F69", text_color="#ffffff", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), height=44, corner_radius=8)
         btn_save.pack(side="right", fill="x", expand=True, padx=(10, 0))
         
     def _test_koneksi(self):
@@ -127,15 +127,15 @@ class SetupDialog(ctk.CTkToplevel):
             
         try:
             save_credentials(user, pwd)
-            messagebox.showinfo("Sukses", "Credentials berhasil disimpan.")
+            messagebox.showinfo("Sukses", "Kredensial berhasil disimpan.")
             self.grab_release()
             self.destroy()
         except Exception as e:
-            messagebox.showerror("Error", f"Gagal menyimpan credentials: {e}")
+            messagebox.showerror("Error", f"Gagal menyimpan kredensial: {e}")
             
     def _on_closing(self):
         if not has_credentials():
-            messagebox.showwarning("Peringatan", "Anda harus memasukkan credentials sebelum bisa menggunakan aplikasi.")
+            messagebox.showwarning("Peringatan", "Anda harus memasukkan kredensial sebelum bisa menggunakan aplikasi.")
         else:
             self.grab_release()
             self.destroy()

@@ -54,7 +54,7 @@ class HeaderBar(ctk.CTkFrame):
         
         # NTP & Clocks Container (unified box)
         info_container = ctk.CTkFrame(
-            right_frame, fg_color="#F8FAFC", border_width=1, border_color="#CBD5E1", corner_radius=8
+            right_frame, fg_color="#F8FAFC", border_width=1, border_color="#e2e8f0", corner_radius=8
         )
         info_container.pack(side="left", padx=(0, 18))
 
@@ -69,11 +69,11 @@ class HeaderBar(ctk.CTkFrame):
         self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP menunggu", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#435361")
         self.ntp_lbl.pack(side="left")
 
-        self.date_lbl = ctk.CTkLabel(status_col, text="", height=20, font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#435361")
+        self.date_lbl = ctk.CTkLabel(status_col, text="", height=20, font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), text_color="#435361")
         self.date_lbl.pack(anchor="w")
 
         # Divider 1 (NTP | WIT)
-        ctk.CTkFrame(info_container, width=2, height=34, fg_color="#CBD5E1").pack(side="left", pady=6)
+        ctk.CTkFrame(info_container, width=1, height=34, fg_color="#e2e8f0").pack(side="left", pady=6)
 
         # WIT Clock
         wit_col = ctk.CTkFrame(info_container, fg_color="transparent")
@@ -83,7 +83,7 @@ class HeaderBar(ctk.CTkFrame):
         self.wit_clock.pack(anchor="center")
 
         # Divider 2 (WIT | UTC)
-        ctk.CTkFrame(info_container, width=2, height=34, fg_color="#CBD5E1").pack(side="left", pady=6)
+        ctk.CTkFrame(info_container, width=1, height=34, fg_color="#e2e8f0").pack(side="left", pady=6)
 
         # UTC Clock
         utc_col = ctk.CTkFrame(info_container, fg_color="transparent")
@@ -93,7 +93,7 @@ class HeaderBar(ctk.CTkFrame):
         self.utc_clock.pack(anchor="center")
         
         # Icons separator
-        separator_right = ctk.CTkFrame(right_frame, width=2, height=28, fg_color="#cbd5e1")
+        separator_right = ctk.CTkFrame(right_frame, width=1, height=28, fg_color="#e2e8f0")
         separator_right.pack(side="left", padx=(0, 16))
         
         # Icon buttons

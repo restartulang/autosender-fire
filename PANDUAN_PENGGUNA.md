@@ -10,7 +10,7 @@ Sebelum menjadwalkan sandi, atur terlebih dahulu akun BMKGSoft Anda:
 1. Buka menu **Kredensial** dari **Sidebar** (ikon menu `≡` di kiri atas) atau klik ikon pengaturan di pojok kanan atas.
 2. Masukkan **Username** dan **Password** BMKGSoft Anda.
 3. Klik **Test Koneksi** untuk memverifikasi login ke server. Jika verifikasi gagal, kredensial lama yang sudah tersimpan tidak akan tertimpa.
-4. Klik **Simpan Credentials** untuk menyimpan kredensial secara aman di **Windows Credential Manager** (`keyring`, tidak disimpan plaintext di folder proyek).
+4. Klik **Simpan Kredensial** untuk menyimpan kredensial secara aman di **Windows Credential Manager** (`keyring`, tidak disimpan plaintext di folder proyek).
 
 > [!NOTE]
 > Jika server menampilkan halaman verifikasi manusia (Cloudflare) saat mode *headless* aktif (`HEADLESS_MODE = True` di `config.py`), bot akan berhenti dan melaporkan error agar tidak melakukan *bypass* otomatis. Ubah sementara `HEADLESS_MODE = False` di `config.py`, jalankan **Test Koneksi**, selesaikan verifikasi secara manual di jendela Camoufox hingga sesi tersimpan di `%LOCALAPPDATA%\AutosenderWAPP\camoufox_profile`, lalu kembalikan ke `True`.

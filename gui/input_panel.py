@@ -123,7 +123,7 @@ class InputPanel(ctk.CTkFrame):
                 formatted_utc = (target - timedelta(days=1)).strftime('%d / 24:00')
             else:
                 formatted_utc = target.strftime('%d / %H:%M')
-            self.lbl_target.configure(text=f"Target UTC: {formatted_utc}Z", text_color="#1D2C3B")
+            self.lbl_target.configure(text=f"Target Tanggal / UTC : {formatted_utc} Z", text_color="#1D2C3B")
             self.lbl_error.configure(text="")
         else:
             self.lbl_tipe.configure(text="Tipe: Invalid", text_color="#ba1a1a")

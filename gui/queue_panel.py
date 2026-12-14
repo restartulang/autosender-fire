@@ -12,20 +12,20 @@ PAD_LEFT = 20  # left padding inside rows
 
 class QueuePanel(ctk.CTkFrame):
     def __init__(self, master, ntp_manager, scheduler, **kwargs):
-        super().__init__(master, fg_color="#FFFFFF", border_color="#e2e8f0", border_width=1, corner_radius=12, **kwargs)
+        super().__init__(master, fg_color="#FFFFFF", border_color="#e2e8f0", border_width=1, corner_radius=8, **kwargs)
         self.ntp_manager = ntp_manager
         self.scheduler = scheduler
         self.current_tab = "ANTRI"
 
         # ── Tabs ──────────────────────────────────────────────────
         self.tab_container = ctk.CTkFrame(self, fg_color="#F1F4F7", height=48, corner_radius=0)
-        self.tab_container.pack(fill="x")
+        self.tab_container.pack(fill="x", padx=8, pady=(8, 0))
         self.tab_container.pack_propagate(False)
 
         # Tab buttons
-        self.btn_tab_antri = ctk.CTkButton(self.tab_container, text="Antrean", fg_color="#ffffff",
-                                           text_color="#23558A", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
-                                           hover_color="#F4F6F8", corner_radius=0, command=lambda: self._switch_tab("ANTRI"))
+        self.btn_tab_antri = ctk.CTkButton(self.tab_container, text="Antrean", fg_color="#23558A",
+                                           text_color="#ffffff", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+                                           hover_color="#193F69", corner_radius=0, command=lambda: self._switch_tab("ANTRI"))
         self.btn_tab_antri.pack(side="left", fill="y", ipadx=10)
         
         # Manually add the bottom border line for active tab
@@ -116,7 +116,7 @@ class QueuePanel(ctk.CTkFrame):
 
         # ── Headers ───────────────────────────────────────────────
         self.header_frame = ctk.CTkFrame(self, fg_color="#F4F6F8", height=40, corner_radius=0)
-        self.header_frame.pack(fill="x")
+        self.header_frame.pack(fill="x", padx=8)
         self.header_frame.pack_propagate(False)
         ctk.CTkFrame(self.header_frame, fg_color="#e2e8f0", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
 
@@ -135,7 +135,7 @@ class QueuePanel(ctk.CTkFrame):
 
         # ── Footer ────────────────────────────────────────────────
         footer_frame = ctk.CTkFrame(self, fg_color="#F4F6F8", height=48, corner_radius=0)
-        footer_frame.pack(fill="x", side="bottom")
+        footer_frame.pack(fill="x", side="bottom", padx=8, pady=(0, 8))
         footer_frame.pack_propagate(False)
         ctk.CTkFrame(footer_frame, fg_color="#e2e8f0", height=1).place(relx=0, rely=0, anchor="nw", relwidth=1)
 
@@ -154,7 +154,7 @@ class QueuePanel(ctk.CTkFrame):
 
         # ── Scrollable Body ───────────────────────────────────────
         self.content_frame = ctk.CTkScrollableFrame(self, fg_color="transparent", corner_radius=0)
-        self.content_frame.pack(fill="both", expand=True)
+        self.content_frame.pack(fill="both", expand=True, padx=8)
 
         self.antri_rows = []
         self.row_pool = []
@@ -167,25 +167,25 @@ class QueuePanel(ctk.CTkFrame):
         self.current_tab = tab_name
         self.current_page = 1
         if tab_name == "ANTRI":
-            self.btn_tab_antri.configure(fg_color="#ffffff", text_color="#23558A")
+            self.btn_tab_antri.configure(fg_color="#23558A", text_color="#ffffff", hover_color="#193F69")
             self.indicator_antri.configure(fg_color="#23558A")
-            self.btn_tab_riwayat.configure(fg_color="transparent", text_color="#596A79")
+            self.btn_tab_riwayat.configure(fg_color="transparent", text_color="#596A79", hover_color="#E5EDF5")
             self.indicator_riwayat.configure(fg_color="transparent")
             self.filter_bar.pack_forget()
             self.refresh_antri()
             if hasattr(self, 'on_date_change'):
                 self.on_date_change(None)
         else:
-            self.btn_tab_antri.configure(fg_color="transparent", text_color="#596A79")
+            self.btn_tab_antri.configure(fg_color="transparent", text_color="#596A79", hover_color="#E5EDF5")
             self.indicator_antri.configure(fg_color="transparent")
-            self.btn_tab_riwayat.configure(fg_color="#ffffff", text_color="#23558A")
+            self.btn_tab_riwayat.configure(fg_color="#23558A", text_color="#ffffff", hover_color="#193F69")
             self.indicator_riwayat.configure(fg_color="#23558A")
             # Default to "Hari Ini" whenever switching to Riwayat tab
             self.selected_date = datetime.now().strftime('%Y-%m-%d')
             self.date_filter_active = True
             self.btn_date_display.configure(text=self._format_display_date(self.selected_date))
             # Show filter bar before the header
-            self.filter_bar.pack(fill="x", before=self.header_frame)
+            self.filter_bar.pack(fill="x", before=self.header_frame, padx=8)
             self.refresh_riwayat()
             if hasattr(self, 'on_date_change'):
                 self.on_date_change(self.selected_date)
@@ -194,7 +194,7 @@ class QueuePanel(ctk.CTkFrame):
         row_content = ctk.CTkFrame(self.content_frame, fg_color="#ffffff", height=60)
         row_content.pack_propagate(False)
 
-        ctk.CTkFrame(row_content, fg_color="#f0f2f5", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
+        ctk.CTkFrame(row_content, fg_color="#e2e8f0", height=1).place(relx=0, rely=1.0, anchor="sw", relwidth=1)
 
         lbl_id = ctk.CTkLabel(row_content, text="", text_color="#23558A",
                      font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), anchor="w")
