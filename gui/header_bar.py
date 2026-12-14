@@ -52,39 +52,45 @@ class HeaderBar(ctk.CTkFrame):
         right_frame = ctk.CTkFrame(self, fg_color="transparent")
         right_frame.pack(side="right", fill="y", padx=24, pady=8)
         
-        # NTP & Clocks Container
-        info_container = ctk.CTkFrame(right_frame, fg_color="transparent")
-        info_container.pack(side="left", padx=(0, 24))
-        
-        # NTP Status
-        self.ntp_frame = ctk.CTkFrame(info_container, fg_color="transparent")
-        self.ntp_frame.grid(row=0, column=0, sticky="e", padx=(0, 18))
+        # NTP & Clocks Container (unified box)
+        info_container = ctk.CTkFrame(
+            right_frame, fg_color="#F8FAFC", border_width=1, border_color="#CBD5E1", corner_radius=8
+        )
+        info_container.pack(side="left", padx=(0, 18))
+
+        # Left inside box: NTP Status + Date
+        status_col = ctk.CTkFrame(info_container, fg_color="transparent")
+        status_col.pack(side="left", padx=(14, 12), pady=6)
+
+        self.ntp_frame = ctk.CTkFrame(status_col, fg_color="transparent")
+        self.ntp_frame.pack(anchor="w")
         self.ntp_icon = ctk.CTkLabel(self.ntp_frame, text="↻", font=ctk.CTkFont(size=14, weight="bold"), text_color="#006a61")
         self.ntp_icon.pack(side="left", padx=(0, 4))
-        self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP menunggu", font=ctk.CTkFont(family="Segoe UI", size=10, weight="bold"), text_color="#435361")
+        self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP menunggu", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#435361")
         self.ntp_lbl.pack(side="left")
-        
-        # Clocks Row
-        clocks_row = ctk.CTkFrame(info_container, fg_color="transparent")
-        clocks_row.grid(row=0, column=1, rowspan=2)
-        
+
+        self.date_lbl = ctk.CTkLabel(status_col, text="", font=ctk.CTkFont(family="Segoe UI", size=20, weight="bold"), text_color="#1D2C3B")
+        self.date_lbl.pack(anchor="w")
+
+        # Divider 1 (NTP | WIT)
+        ctk.CTkFrame(info_container, width=2, height=34, fg_color="#CBD5E1").pack(side="left", pady=6)
+
         # WIT Clock
-        wit_col = ctk.CTkFrame(clocks_row, fg_color="transparent")
-        wit_col.pack(side="left", padx=(0, 16))
-        ctk.CTkLabel(wit_col, text="WIT", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"), text_color="#435361").pack(anchor="e")
-        self.wit_clock = ctk.CTkLabel(wit_col, text="--:--:--", font=ctk.CTkFont(family="Segoe UI", size=18, weight="bold"), text_color="#1D2C3B")
-        self.wit_clock.pack(anchor="e")
-        
+        wit_col = ctk.CTkFrame(info_container, fg_color="transparent")
+        wit_col.pack(side="left", padx=(12, 12), pady=6)
+        ctk.CTkLabel(wit_col, text="WIT", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#435361").pack(anchor="center")
+        self.wit_clock = ctk.CTkLabel(wit_col, text="--:--:--", font=ctk.CTkFont(family="Consolas", size=20, weight="bold"), text_color="#1D2C3B")
+        self.wit_clock.pack(anchor="center")
+
+        # Divider 2 (WIT | UTC)
+        ctk.CTkFrame(info_container, width=2, height=34, fg_color="#CBD5E1").pack(side="left", pady=6)
+
         # UTC Clock
-        utc_col = ctk.CTkFrame(clocks_row, fg_color="transparent")
-        utc_col.pack(side="left")
-        ctk.CTkLabel(utc_col, text="UTC", font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"), text_color="#435361").pack(anchor="e")
-        self.utc_clock = ctk.CTkLabel(utc_col, text="--:--:--", font=ctk.CTkFont(family="Segoe UI", size=18, weight="bold"), text_color="#1D2C3B")
-        self.utc_clock.pack(anchor="e")
-        
-        # Date Label
-        self.date_lbl = ctk.CTkLabel(info_container, text="", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#596A79")
-        self.date_lbl.grid(row=1, column=0, sticky="e", padx=(0, 18))
+        utc_col = ctk.CTkFrame(info_container, fg_color="transparent")
+        utc_col.pack(side="left", padx=(12, 14), pady=6)
+        ctk.CTkLabel(utc_col, text="UTC", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#23558A").pack(anchor="center")
+        self.utc_clock = ctk.CTkLabel(utc_col, text="--:--:--", font=ctk.CTkFont(family="Consolas", size=20, weight="bold"), text_color="#23558A")
+        self.utc_clock.pack(anchor="center")
         
         # Icons separator
         separator_right = ctk.CTkFrame(right_frame, width=2, height=28, fg_color="#cbd5e1")
