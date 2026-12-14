@@ -52,13 +52,16 @@ class HeaderBar(ctk.CTkFrame):
         right_frame = ctk.CTkFrame(self, fg_color="transparent")
         right_frame.pack(side="right", fill="y", padx=24, pady=8)
         
+        self.date_lbl = ctk.CTkLabel(right_frame, text="", height=20, font=ctk.CTkFont(family="Segoe UI", size=13), text_color="#435361")
+        self.date_lbl.pack(side="top", anchor="w", pady=(0, 4))
+
         # NTP & Clocks Container (unified box)
         info_container = ctk.CTkFrame(
             right_frame, fg_color="#F8FAFC", border_width=1, border_color="#CBD5E1", corner_radius=8
         )
         info_container.pack(side="left", padx=(0, 18))
 
-        # Left inside box: NTP Status + Date
+        # Left inside box: NTP Status
         status_col = ctk.CTkFrame(info_container, fg_color="transparent")
         status_col.pack(side="left", padx=(14, 12), pady=6)
 
@@ -68,9 +71,6 @@ class HeaderBar(ctk.CTkFrame):
         self.ntp_icon.pack(side="left", padx=(0, 4))
         self.ntp_lbl = ctk.CTkLabel(self.ntp_frame, text="NTP menunggu", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"), text_color="#435361")
         self.ntp_lbl.pack(side="left")
-
-        self.date_lbl = ctk.CTkLabel(status_col, text="", font=ctk.CTkFont(family="Segoe UI", size=20, weight="bold"), text_color="#1D2C3B")
-        self.date_lbl.pack(anchor="w")
 
         # Divider 1 (NTP | WIT)
         ctk.CTkFrame(info_container, width=2, height=34, fg_color="#CBD5E1").pack(side="left", pady=6)
